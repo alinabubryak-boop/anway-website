@@ -341,8 +341,8 @@ footer{padding-bottom:calc(100px + var(--sab))}}
   <div class="hero-top cap"><span data-t="djUa">DJ · Ukraine</span><span class="r">Melodic techno · Afro house · Indie dance</span></div>
   <div class="hero-in">
     <h1 class="name" id="hName"><span class="tilt"><span class="glass" role="img" aria-label="ANWAY"><canvas class="gfx" aria-hidden="true"></canvas><svg class="gedge" viewBox="0 0 2698 291" aria-hidden="true"><defs>
-        <linearGradient id="gfill" x1="0" y1="0" x2="0" y2="291" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffece8" stop-opacity=".26"/><stop offset=".55" stop-color="#ffece8" stop-opacity=".1"/><stop offset="1" stop-color="#ffece8" stop-opacity=".16"/></linearGradient>
-        <linearGradient id="ed" x1="0" y1="0" x2="0" y2="291" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".18"/></linearGradient>
+        <linearGradient id="gfill" x1="0" y1="0" x2="0" y2="291" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff3f0" stop-opacity=".62"/><stop offset=".55" stop-color="#ffece8" stop-opacity=".3"/><stop offset="1" stop-color="#ffece8" stop-opacity=".42"/></linearGradient>
+        <linearGradient id="ed" x1="0" y1="0" x2="0" y2="291" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".5" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient>
         </defs>
       <path class="fl" fill-rule="evenodd" d="M180 0L0 291H136L162 246H350L376 291H512L332 0ZM256 78L205 174H309ZM537 0V291H664V132L923 291H1050V0H922V158L664 0ZM1076 0L1239 291H1386L1470 134L1553 291H1702L1866 0H1724L1627 180L1534 0H1408L1312 180L1218 0ZM1963 0L1783 291H1919L1945 246H2133L2159 291H2295L2115 0ZM2039 78L1988 174H2092ZM2187 0L2378 186V291H2506V185L2698 0H2539L2442 96L2346 0Z"/><path d="M180 0L0 291H136L162 246H350L376 291H512L332 0ZM256 78L205 174H309ZM537 0V291H664V132L923 291H1050V0H922V158L664 0ZM1076 0L1239 291H1386L1470 134L1553 291H1702L1866 0H1724L1627 180L1534 0H1408L1312 180L1218 0ZM1963 0L1783 291H1919L1945 246H2133L2159 291H2295L2115 0ZM2039 78L1988 174H2092ZM2187 0L2378 186V291H2506V185L2698 0H2539L2442 96L2346 0Z" stroke="url(#ed)"/></svg></span></span></h1>
     <div class="hero-row">
@@ -475,7 +475,7 @@ let useTrack=true;ha.addEventListener('error',()=>{useTrack=false});
 let soundOn=false;
 let actx=null,an=null,fd=null,bassS=0,lastBq=-1;
 const meter=()=>{let v=0;if(an&&soundOn&&!ha.paused){an.getByteFrequencyData(fd);for(let i=1;i<7;i++)v+=fd[i];v=Math.max(0,(v/6/255-.45)/.55)}
-  bassS+=(v-bassS)*(v>bassS?.5:.12);window.anwayBass=bassS;const bq=Math.round(bassS*50)/50;if(bq!==lastBq){lastBq=bq;document.documentElement.style.setProperty('--bass',bq)}requestAnimationFrame(meter)};
+  bassS+=(v-bassS)*(v>bassS?.5:.12);window.anwayBass=bassS;window.anwaySpec=(an&&soundOn&&!ha.paused)?fd:null;const bq=Math.round(bassS*50)/50;if(bq!==lastBq){lastBq=bq;document.documentElement.style.setProperty('--bass',bq)}requestAnimationFrame(meter)};
 const initA=()=>{if(actx||!window.AudioContext)return;try{actx=new AudioContext();const src=actx.createMediaElementSource(ha);an=actx.createAnalyser();an.fftSize=256;fd=new Uint8Array(an.frequencyBinCount);src.connect(an);an.connect(actx.destination)}catch(e){}};
 requestAnimationFrame(meter);
 /* lasers: thin beams with a hot core and soft glow, fanning from emitters; spread and brightness follow the bass */
@@ -542,27 +542,30 @@ const quiet=()=>{if(soundOn)sound(false)};
 
 /* hero logo: glass wordmark, slight 3D tilt on the mouse */
 {const hero=$('.hero'),tl=$('#hName .tilt'),gl=$('.glass'),cv=$('.glass .gfx'),cx=cv.getContext('2d');let started=false;
- /* the wordmark plays in like a track: a playhead runs across, an equaliser jumps inside the letters and leaves the glass behind; then each kick drops a ripple into it, like a pool */
- const rmo=matchMedia('(prefers-reduced-motion: reduce)').matches;let W=0,H=0,dpr=1,t0=0,rip=[],lastHit=0,idle=0,prevB=0;
+ /* the wordmark plays in like a track: a playhead runs across on a 128 bpm pulse, an equaliser jumps inside the letters and leaves the glass behind; on hover the live spectrum of her set rises inside the letters */
+ const rmo=matchMedia('(prefers-reduced-motion: reduce)').matches;let W=0,H=0,dpr=1,t0=0;
  const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=gl.clientWidth;H=gl.clientHeight;cv.width=W*dpr;cv.height=H*dpr;gl.style.setProperty('--gw',W+'px')};new ResizeObserver(size).observe(gl);size();
- const NB=innerWidth<760?70:140,seed=[...Array(NB)].map(()=>Math.random()*6.28),DUR=2600;
+ const NB=innerWidth<760?56:112,seed=[...Array(NB)].map(()=>Math.random()*6.28),DUR=1500,BEAT=60000/128,lv=new Float32Array(NB);
+ let hov=0,hovT=0,flash=0;
+ if(matchMedia('(hover:hover)').matches){gl.addEventListener('pointerenter',()=>hovT=1);gl.addEventListener('pointerleave',()=>hovT=0)}
+ else gl.addEventListener('touchstart',()=>{hovT=1;clearTimeout(gl._t);gl._t=setTimeout(()=>hovT=0,2600)},{passive:true});
+ const grad=()=>{const g=cx.createLinearGradient(0,H,0,0);g.addColorStop(0,'rgba(90,15,25,.0)');g.addColorStop(.25,'rgba(168,28,44,.85)');g.addColorStop(.7,'rgba(226,90,104,.9)');g.addColorStop(1,'rgba(255,236,232,.95)');return g};
  const frame=now=>{requestAnimationFrame(frame);if(document.hidden||scrollY>innerHeight)return;
-   cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
-   const e=Math.min(1,(now-t0)/DUR),ph=1-Math.pow(1-e,2.2);gl.style.setProperty('--p',Math.min(100,ph*104).toFixed(2)+'%');
-   if(e<1){const bw=W/NB,b=window.anwayBass||0;
-     for(let k=0;k<NB;k++){const x=k*bw,d=(x/W)-ph;let h;
-       if(d>0.02)continue;
-       const near=Math.max(0,1+d*6);h=near*(.35+.65*Math.abs(Math.sin(now*.012+seed[k]))*(0.7+b*.6))+(1-near)*1;
-       const a=near*.9+(1-near)*.25*(1-e);cx.fillStyle=`rgba(244,236,232,${a.toFixed(3)})`;cx.fillRect(x+bw*.22,H*(1-h),bw*.56,H*h)}
-     cx.fillStyle='rgba(255,255,255,.9)';cx.fillRect(ph*W-1,0,2,H)}
-   else{const b=window.anwayBass||0;
-     if(b>.5&&b>prevB+.04&&now-lastHit>260){lastHit=now;rip.push({x:W*(.15+Math.random()*.7),y:H*(.35+Math.random()*.3),t:now,s:.6+b*.6})}
-     if(now-lastHit>4200&&now-idle>4200){idle=now;rip.push({x:W*(.2+Math.random()*.6),y:H*.5,t:now,s:.45})}
-     prevB=b;rip=rip.filter(r=>now-r.t<1800);
-     for(const r of rip){const k=(now-r.t)/1800,R=20+k*W*.32,w=Math.max(10,H*.18),a=(1-k)*(1-k)*.4*r.s;
-       for(const off of[0,-w*1.6]){const rr=R+off;if(rr<=w)continue;cx.save();cx.translate(r.x,r.y);cx.scale(1,.42);const g=cx.createRadialGradient(0,0,rr-w,0,0,rr+w);
-         g.addColorStop(0,'rgba(255,240,236,0)');g.addColorStop(.5,`rgba(255,240,236,${(off?a*.5:a).toFixed(3)})`);g.addColorStop(1,'rgba(255,240,236,0)');
-         cx.fillStyle=g;cx.beginPath();cx.arc(0,0,rr+w,0,6.283);cx.fill();cx.restore()}}}};
+   cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);const bw=W/NB,spec=window.anwaySpec,b=window.anwayBass||0;
+   const e=Math.min(1,(now-t0)/DUR),ph=e<1?(e<.5?4*e*e*e:1-Math.pow(-2*e+2,3)/2):1;gl.style.setProperty('--p',Math.min(100,ph*103).toFixed(2)+'%');
+   const kick=Math.pow(1-((now-t0)%BEAT)/BEAT,3);
+   if(e<1){for(let k=0;k<NB;k++){const x=k*bw,d=(x/W)-ph;if(d>0.015)continue;
+       const near=Math.max(0,1+d*5),h=near*(.25+.75*Math.abs(Math.sin(now*.02+seed[k]))*(.55+kick*.45))+(1-near);
+       cx.fillStyle=`rgba(255,240,236,${(near*.95+(1-near)*.3).toFixed(3)})`;cx.fillRect(x+bw*.2,H*(1-h),bw*.6,H*h)}
+     cx.fillStyle='rgba(255,255,255,1)';cx.fillRect(ph*W-1.5,-H*.1,3,H*1.2);if(e>.97)flash=1}
+   if(flash>0){cx.fillStyle=`rgba(255,240,236,${(flash*.55).toFixed(3)})`;cx.fillRect(0,0,W,H);flash=Math.max(0,flash-.045)}
+   hov+=(hovT-hov)*.08;
+   if(e>=1&&hov>.01){cx.globalAlpha=hov;cx.fillStyle=grad();
+     for(let k=0;k<NB;k++){let v;
+       if(spec){const i=Math.floor(Math.pow(k/NB,1.6)*spec.length*.7)+1;v=spec[i]/255}
+       else v=(.35+.5*Math.abs(Math.sin(now*.004*(1+k%7*.13)+seed[k])))*(.6+.4*Math.pow(1-((now)%BEAT)/BEAT,2));
+       lv[k]+=(v-lv[k])*.35;const h=Math.max(.04,lv[k]);cx.fillRect(k*bw+bw*.18,H*(1-h),bw*.64,H*h)}
+     cx.globalAlpha=1}};
  const go=()=>{if(started)return;started=true;hero.classList.add('go');t0=performance.now()+(rmo?-DUR:250);requestAnimationFrame(frame)};
  new MutationObserver(()=>{if(!document.body.classList.contains('lock'))go()}).observe(document.body,{attributes:true,attributeFilter:['class']});
  if(!document.body.classList.contains('lock'))go();
