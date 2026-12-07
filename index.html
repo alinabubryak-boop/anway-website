@@ -192,7 +192,7 @@ body.menu .mmenu{clip-path:inset(0 0 0 0);visibility:visible}
 @media(max-width:900px){.player{grid-template-columns:1fr}.list{border-left:0;border-top:1px solid var(--line);max-height:none}.sc{grid-template-columns:1fr;gap:16px;padding:20px}.list button{padding:18px 20px}.screen .disc{width:64px;height:64px;margin:-32px;top:36%}.screen .pl{padding:16px 18px}.screen .pl b{font-size:20px}.screen .pl small{margin-bottom:8px}}
 
 /* symbiosis */
-.sym{position:relative;height:260vh;background:radial-gradient(70% 50% at 50% 50%,#1c060b,var(--bg) 70%)}
+.sym{position:relative;height:170vh;background:radial-gradient(70% 50% at 50% 50%,#1c060b,var(--bg) 70%)}
 .sym-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate}
 .sym-pin::before{content:"";position:absolute;left:50%;top:38%;width:min(70vw,900px);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(168,28,44,.32),rgba(90,15,25,.12) 55%,transparent);opacity:calc(.55 + var(--bass)*.45);z-index:-1;pointer-events:none}
 .sym-pin::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(10,4,5,.85));pointer-events:none}
@@ -203,7 +203,7 @@ body.menu .mmenu{clip-path:inset(0 0 0 0);visibility:visible}
 .sym-btn .eq{display:flex;gap:2px;align-items:flex-end;height:12px}.sym-btn .eq i{width:2px;height:12px;background:var(--red);transform-origin:bottom;transform:scaleY(.25)}
 .sym.on .sym-btn .eq i{animation:eq .9s ease-in-out infinite alternate}.sym.on .sym-btn .eq i:nth-child(2){animation-delay:-.3s}.sym.on .sym-btn .eq i:nth-child(3){animation-delay:-.6s}
 .sym-t{color:var(--mute);font-variant-numeric:tabular-nums}
-@media(max-width:760px){.sym-ui{bottom:calc(104px + var(--sab))}.sym{height:220vh}.sym-word{left:-40%;width:180%;margin-top:-9.5%}}
+@media(max-width:760px){.sym-ui{bottom:calc(104px + var(--sab))}.sym{height:150vh}.sym-word{left:-40%;width:180%;margin-top:-9.5%}}
 /* live — 3D stage */
 .live{background:radial-gradient(80% 60% at 50% 70%,#2a070d,var(--bg) 75%);overflow:hidden}
 .stage{--pw:clamp(210px,25vw,390px);position:relative;height:clamp(520px,80vh,840px);perspective:1300px;perspective-origin:50% 40%;isolation:isolate;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
