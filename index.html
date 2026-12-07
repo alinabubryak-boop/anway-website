@@ -422,8 +422,8 @@ footer{padding-bottom:calc(100px + var(--sab))}}
 <script>
 {
 const T={
- uk:{enterSound:"Увійти зі звуком",enterSilent:"Без звуку",nMusic:"Музика",nGallery:"Фото",resident:"Резидентка",listen:"Слухати",mLab:"Мікси та сети",allMixes:"Усі мікси на YouTube",liveSub:"Чернівці · Live-сет",reels:"З діджей-буки",bP:"Клуби · Фестивалі · Приватні події · Радіо · Бренди",write:"Написати",copy:"Скопіювати пошту",copied:"Скопійовано",soundOn:"Увімкнути звук",soundOff:"Вимкнути звук",close:"Закрити",play:"PLAY",view:"VIEW",ticks:["Dante Nightclub","Black Lotus","Yoki","KISS FM","Melodic techno","Afro house","Indie dance","Чернівці"]},
- en:{enterSound:"Enter with sound",enterSilent:"Enter without sound",nMusic:"Music",nGallery:"Photo",resident:"Resident",listen:"Listen",mLab:"Mixes & sets",allMixes:"All mixes on YouTube",liveSub:"Chernivtsi · Live set",reels:"From the booth",bP:"Clubs · Festivals · Private events · Radio · Brands",write:"Write an email",copy:"Copy email",copied:"Copied",soundOn:"Sound on",soundOff:"Sound off",close:"Close",play:"PLAY",view:"VIEW",ticks:["Dante Nightclub","Black Lotus","Yoki","KISS FM","Melodic techno","Afro house","Indie dance","Chernivtsi"]}
+ uk:{enterSound:"Увійти зі звуком",enterSilent:"Без звуку",nMusic:"Музика",nGallery:"Фото",resident:"Резидентка",listen:"Слухати",mLab:"Мікси та сети",allMixes:"Усі мікси на YouTube",liveSub:"Чернівці · Live-сет",bP:"Клуби · Фестивалі · Приватні події · Радіо · Бренди",write:"Написати",copy:"Скопіювати пошту",copied:"Скопійовано",soundOn:"Увімкнути звук",soundOff:"Вимкнути звук",close:"Закрити",play:"PLAY",view:"VIEW",ticks:["Dante Nightclub","Black Lotus","Yoki","KISS FM","Melodic techno","Afro house","Indie dance","Чернівці"]},
+ en:{enterSound:"Enter with sound",enterSilent:"Enter without sound",nMusic:"Music",nGallery:"Photo",resident:"Resident",listen:"Listen",mLab:"Mixes & sets",allMixes:"All mixes on YouTube",liveSub:"Chernivtsi · Live set",bP:"Clubs · Festivals · Private events · Radio · Brands",write:"Write an email",copy:"Copy email",copied:"Copied",soundOn:"Sound on",soundOff:"Sound off",close:"Close",play:"PLAY",view:"VIEW",ticks:["Dante Nightclub","Black Lotus","Yoki","KISS FM","Melodic techno","Afro house","Indie dance","Chernivtsi"]}
 };
 const mixes=[
  ["9fTunLOVftE","KISS.CLUB.MIX","Melodic techno","img/stage-dante.jpg"],
@@ -551,7 +551,7 @@ $$('#mmenu a').forEach(a=>a.addEventListener('click',()=>document.body.classList
 /* live — 3D stage */
 const lv=[
  {src:"media/live-dante-2.mp4",poster:"media/live-dante-2.jpg",t:"Dante Nightclub",s:"liveSub"},
- {src:"media/favourite-id.mp4",poster:"media/favourite-id.jpg",t:"Favourite ID",s:"reels"},
+ {src:"media/favourite-id.mp4",poster:"media/favourite-id.jpg",t:"Favourite ID",s:""},
  {src:"media/live-dante-1.mp4",poster:"media/live-dante-1.jpg",t:"Dante Nightclub",s:"liveSub"},
  {src:"media/live-dante-3.mp4",poster:"media/live-dante-3.jpg",t:"Dante Nightclub",s:"liveSub"}
 ];
@@ -565,7 +565,7 @@ const layout=()=>{const pw=panels[0].offsetWidth,mob=innerWidth<700;
     p.style.setProperty('--ry',(d===0?0:-Math.sign(d)*(mob?42:36))+'deg');p.style.setProperty('--b',d===0?1:.42);p.style.setProperty('--s',d===0?1:.5);
     p.style.setProperty('--o',ad>2?0:1);p.style.zIndex=10-ad;p.classList.toggle('on',d===0);
     if(d===0&&inView){v.play().catch(()=>{})}else{if(d!==0){v.muted=true;p.classList.remove('sound')}v.pause()}});
-  const it=lv[act];$('#stT').textContent=it.t;$('#stS').textContent=T[lang][it.s];$('#stN').textContent=String(act+1).padStart(2,'0')};
+  const it=lv[act];$('#stT').textContent=it.t;$('#stS').textContent=it.s?T[lang][it.s]:'';$('#stN').textContent=String(act+1).padStart(2,'0')};
 const go=i=>{act=(i+lv.length)%lv.length;layout()};
 $('#lPrev').onclick=()=>go(act-1);$('#lNext').onclick=()=>go(act+1);
 let dx0=null,moved=false;
