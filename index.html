@@ -209,17 +209,17 @@ body.menu .mmenu{clip-path:inset(0 0 0 0);visibility:visible}
 .bio{position:absolute;inset:0;z-index:1;display:flex;align-items:center;pointer-events:none;opacity:var(--bo,0);transform:translateY(calc((1 - var(--bo,0))*24px))}
 .bio-in{max-width:min(420px,32vw)}
 .bio-l{margin:22px 0 0;font-size:clamp(22px,1.9vw,30px);line-height:1.25;color:var(--ink);font-weight:400;letter-spacing:-.01em;text-wrap:balance}
-.bio-t{margin:16px 0 0;font-size:clamp(15px,1.05vw,17px);line-height:1.7;color:#b9afab;font-weight:300;text-wrap:pretty}
+.bio-cta{margin:14px 0 0;font-size:clamp(15px,1.05vw,17px);line-height:1.5;color:var(--ink);font-weight:600;letter-spacing:.005em}.bio-t{margin:16px 0 0;font-size:clamp(15px,1.05vw,17px);line-height:1.7;color:#b9afab;font-weight:300;text-wrap:pretty}
 @media(max-width:760px){
 .bio{align-items:stretch;padding:calc(78px + var(--sat)) 20px calc(92px + var(--sab))}
 .bio-in{max-width:none;width:100%;display:flex;flex-direction:column;justify-content:space-between}
 .bio-top{padding-bottom:40px;background:linear-gradient(180deg,rgba(10,4,5,.92) 55%,rgba(10,4,5,0));margin:0 -20px;padding-inline:20px}
 .bio-bot{padding-top:46px;background:linear-gradient(0deg,rgba(10,4,5,.95) 62%,rgba(10,4,5,0));margin:0 -20px;padding-inline:20px}
 .bio-l{font-size:22px;line-height:1.22;margin-top:12px}
-.bio-t{font-size:14px;line-height:1.62;margin:0;color:#c9bfbb}
+.bio-t{font-size:14px;line-height:1.62;margin:0;color:#c9bfbb}.bio-cta{font-size:14.5px;margin-top:10px}
 .sym-ui{display:none}
 .sym-pin canvas{transform:translateY(calc(var(--bo,0)*2%))}}
-@media(max-width:760px){.sym-ui{bottom:calc(104px + var(--sab))}.sym{height:150vh}.sym-word{left:-40%;width:180%;margin-top:-9.5%}}
+@media(max-width:760px){.sym-ui{bottom:calc(104px + var(--sab))}.sym{height:118vh}.sym-word{left:-40%;width:180%;margin-top:-9.5%}}
 /* live — 3D stage */
 .live{background:radial-gradient(80% 60% at 50% 70%,#2a070d,var(--bg) 75%);overflow:hidden}
 .stage{--pw:clamp(210px,25vw,390px);position:relative;height:clamp(520px,80vh,840px);perspective:1300px;perspective-origin:50% 40%;isolation:isolate;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
@@ -357,7 +357,7 @@ footer{padding-bottom:calc(100px + var(--sab))}}
 </div>
 
 <header class="hero" id="top">
-  <video id="heroV" src="media/hero-red-hq.mp4" poster="media/hero-red-hq.jpg" muted loop playsinline preload="metadata" autoplay></video>
+  <video id="heroV" src="media/hero-v3.mp4" poster="media/hero-v3.jpg" muted loop playsinline preload="metadata" autoplay></video>
   <audio id="heroA" src="media/hero-audio.mp3" loop preload="none"></audio>
   <div class="spot"></div><div class="shade"></div>
   <div class="hero-top cap"><span data-t="djUa">DJ · Ukraine</span><span class="r">Melodic techno · Afro house · Indie dance</span></div>
@@ -403,7 +403,7 @@ footer{padding-bottom:calc(100px + var(--sab))}}
   <div class="sym-pin">
     <svg class="sym-word" viewBox="0 0 2698 291" aria-hidden="true"><defs><linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b5351"/><stop offset=".5" stop-color="#2e2727"/><stop offset="1" stop-color="#1a1314"/></linearGradient></defs><use href="#logo" fill="url(#steel)"/></svg>
     <canvas id="symC" aria-hidden="true"></canvas>
-    <div class="bio wrap"><div class="bio-in"><div class="bio-top"><div class="lab cap"><i class="no">02</i><span data-t="bioLab">Про мене</span></div><p class="bio-l" data-t="bioLead">Я — DJ ANWAY, українська DJ-артистка з Чернівців.</p></div><div class="bio-bot"><p class="bio-t" data-t="bio">У своїх сетах поєдную Afro House, Melodic Techno та Indie Dance. Є резиденткою клубів DÁNTE, YOKI та BLACK LOTUS. Виступала в Чернівцях, Івано-Франківську та Житомирі, ділила сцену з провідними артистами української електронної музики, а також представляю свої мікси на KISS FM. Відкрита до букінгів і виступів в Україні.</p></div></div></div>
+    <div class="bio wrap"><div class="bio-in"><div class="bio-top"><div class="lab cap"><i class="no">02</i><span data-t="bioLab">Про мене</span></div><p class="bio-l" data-t="bioLead">Я — DJ ANWAY, українська DJ-артистка з Чернівців.</p></div><div class="bio-bot"><p class="bio-t" data-t="bio">У своїх сетах поєдную Afro House, Melodic Techno та Indie Dance. Є резиденткою клубів DÁNTE, YOKI та BLACK LOTUS. Виступала в Чернівцях, Івано-Франківську та Житомирі, ділила сцену з провідними артистами української електронної музики, а також представляю свої мікси на KISS FM.</p><p class="bio-cta" data-t="bioCta">Відкрита до букінгів і виступів в Україні.</p></div></div></div>
     <div class="sym-ui wrap">
       <button class="sym-btn cap" id="symBtn"><span class="eq"><i></i><i></i><i></i><i></i></span><span id="symTx" data-t="soundOn">Увімкнути звук</span></button>
       <span class="cap sym-t" id="symT"></span>
@@ -461,8 +461,8 @@ footer{padding-bottom:calc(100px + var(--sab))}}
 <script>
 {
 const T={
- uk:{enterSound:"Увійти зі звуком",enterSilent:"Без звуку",nMusic:"Музика",nGallery:"Фото",resident:"Резидентка",bioLab:"Про мене",bioLead:"Я — DJ ANWAY, українська DJ-артистка з Чернівців.",bio:"У своїх сетах поєдную Afro House, Melodic Techno та Indie Dance. Є резиденткою клубів DÁNTE, YOKI та BLACK LOTUS. Виступала в Чернівцях, Івано-Франківську та Житомирі, ділила сцену з провідними артистами української електронної музики, а також представляю свої мікси на KISS FM. Відкрита до букінгів і виступів в Україні.",listen:"Слухати",mLab:"Мікси та сети",allMixes:"Усі мікси на YouTube",djUa:"DJ · Ukraine",lLab:"Відео з виступів",bLab:"Співпраця",liveSub:"Чернівці · лайв-сет",bP:"Клуби · Фестивалі · Приватні події · Радіо · Бренди",write:"Написати",copy:"Скопіювати пошту",copied:"Скопійовано",soundOn:"Увімкнути звук",soundOff:"Вимкнути звук",close:"Закрити",play:"PLAY",view:"VIEW",ticks:["Dante Nightclub","Black Lotus","Yoki","KISS FM","Melodic techno","Afro house","Indie dance","Чернівці"]},
- en:{enterSound:"Enter with sound",enterSilent:"Enter without sound",nMusic:"Music",nGallery:"Photos",resident:"Resident",bioLab:"About",bioLead:"I'm DJ ANWAY, a Ukrainian DJ from Chernivtsi.",bio:"My sets blend Afro House, Melodic Techno and Indie Dance. Resident at DÁNTE, YOKI and BLACK LOTUS. I've played in Chernivtsi, Ivano-Frankivsk and Zhytomyr, shared the stage with leading artists of Ukrainian electronic music, and present my mixes on KISS FM. Open for bookings and shows across Ukraine.",listen:"Listen",mLab:"Mixes & sets",allMixes:"All mixes on YouTube",djUa:"DJ · Ukraine",lLab:"Live videos",bLab:"Collaborations",liveSub:"Chernivtsi · Live set",bP:"Clubs · Festivals · Private events · Radio · Brands",write:"Write an email",copy:"Copy email",copied:"Copied",soundOn:"Sound on",soundOff:"Sound off",close:"Close",play:"PLAY",view:"VIEW",ticks:["Dante Nightclub","Black Lotus","Yoki","KISS FM","Melodic techno","Afro house","Indie dance","Chernivtsi"]}
+ uk:{enterSound:"Увійти зі звуком",enterSilent:"Без звуку",nMusic:"Музика",nGallery:"Фото",resident:"Резидентка",bioLab:"Про мене",bioLead:"Я — DJ ANWAY, українська DJ-артистка з Чернівців.",bio:"У своїх сетах поєдную Afro House, Melodic Techno та Indie Dance. Є резиденткою клубів DÁNTE, YOKI та BLACK LOTUS. Виступала в Чернівцях, Івано-Франківську та Житомирі, ділила сцену з провідними артистами української електронної музики, а також представляю свої мікси на KISS FM.",bioCta:"Відкрита до букінгів і виступів в Україні.",listen:"Слухати",mLab:"Мікси та сети",allMixes:"Усі мікси на YouTube",djUa:"DJ · Ukraine",lLab:"Відео з виступів",bLab:"Співпраця",liveSub:"Чернівці · лайв-сет",bP:"Клуби · Фестивалі · Приватні події · Радіо · Бренди",write:"Написати",copy:"Скопіювати пошту",copied:"Скопійовано",soundOn:"Увімкнути звук",soundOff:"Вимкнути звук",close:"Закрити",play:"PLAY",view:"VIEW",ticks:["Dante Nightclub","Black Lotus","Yoki","KISS FM","Melodic techno","Afro house","Indie dance","Чернівці"]},
+ en:{enterSound:"Enter with sound",enterSilent:"Enter without sound",nMusic:"Music",nGallery:"Photos",resident:"Resident",bioLab:"About",bioLead:"I'm DJ ANWAY, a Ukrainian DJ from Chernivtsi.",bio:"My sets blend Afro House, Melodic Techno and Indie Dance. Resident at DÁNTE, YOKI and BLACK LOTUS. I've played in Chernivtsi, Ivano-Frankivsk and Zhytomyr, shared the stage with leading artists of Ukrainian electronic music, and present my mixes on KISS FM.",bioCta:"Open for bookings and shows across Ukraine.",listen:"Listen",mLab:"Mixes & sets",allMixes:"All mixes on YouTube",djUa:"DJ · Ukraine",lLab:"Live videos",bLab:"Collaborations",liveSub:"Chernivtsi · Live set",bP:"Clubs · Festivals · Private events · Radio · Brands",write:"Write an email",copy:"Copy email",copied:"Copied",soundOn:"Sound on",soundOff:"Sound off",close:"Close",play:"PLAY",view:"VIEW",ticks:["Dante Nightclub","Black Lotus","Yoki","KISS FM","Melodic techno","Afro house","Indie dance","Chernivtsi"]}
 };
 const mixes=[
  ["9fTunLOVftE","KISS.CLUB.MIX","Melodic techno","img/stage-dante.jpg"],
