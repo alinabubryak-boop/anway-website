@@ -112,8 +112,11 @@ body.menu .mmenu{clip-path:inset(0 0 0 0);visibility:visible}
 .hero-top{position:absolute;top:calc(108px + var(--sat));left:max(5vw,20px);right:max(5vw,20px);display:flex;justify-content:space-between;gap:20px;color:#cfc4c0}
 .hero-in{padding:0 max(5vw,20px) calc(clamp(30px,5vw,60px) + var(--sab))}
 .name{margin:0;filter:drop-shadow(0 0 calc(34px + var(--bass)*90px) rgba(168,28,44,calc(.32 + var(--bass)*.55)))}
-.name svg{color:var(--ink)}
-.hero-row{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:clamp(22px,3vw,36px);border-top:1px solid var(--line);padding-top:22px}
+.name svg{color:var(--ink);transition:opacity .5s}
+.name{position:relative}
+.l3d{position:absolute;left:-5%;width:110%;top:-70%;height:240%;pointer-events:none;opacity:0;transition:opacity .5s;display:block}
+.name.three .l3d{opacity:1}.name.three svg{opacity:0}
+.hero-row{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:clamp(22px,3vw,36px);border-top:1px solid var(--line);padding-top:22px}
 .res{display:flex;gap:10px 28px;flex-wrap:wrap;color:#cfc4c0}
 .res b{color:var(--ink);font-weight:600}
 .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
@@ -152,10 +155,21 @@ body.menu .mmenu{clip-path:inset(0 0 0 0);visibility:visible}
 .list .t{font-size:16px;font-weight:400;line-height:1.3}
 .list button.on .t{color:var(--red)}
 .list .g{color:var(--mute);white-space:nowrap;font-size:11px}
-.sc{margin-top:24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:36px;align-items:center;border:1px solid var(--line);padding:26px 28px}
-.sc b{display:block;font-family:Archivo,AnwayCyr,sans-serif;font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:24px;line-height:1;margin-bottom:8px}
-.sc small{color:var(--mute)}
-.sc iframe{width:100%;height:120px;border:0}
+.wp{margin-top:24px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:14px 28px;align-items:center;border:1px solid var(--line);padding:clamp(20px,3vw,34px);background:linear-gradient(120deg,rgba(90,15,25,.35),rgba(10,4,5,.2) 55%);position:relative;overflow:hidden}
+.wp::before{content:"";position:absolute;inset:auto -10% -60% -10%;height:120%;background:radial-gradient(50% 50% at 50% 50%,rgba(168,28,44,calc(.08 + var(--bass)*.25)),transparent 70%);pointer-events:none}
+.wp-play{all:unset;cursor:pointer;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--red);box-shadow:0 0 calc(20px + var(--bass)*40px) rgba(168,28,44,.4),inset 0 0 20px rgba(168,28,44,.15);transition:background .4s,transform .5s var(--ease);position:relative}
+.wp-play:hover{background:var(--red);transform:scale(1.05)}
+.wp-play svg{width:22px;fill:var(--ink)}.wp-play .ip{display:none}
+.wp.on .wp-play{background:var(--red)}.wp.on .wp-play .ia{display:none}.wp.on .wp-play .ip{display:block}
+.wp-meta b{display:block;font-family:Archivo,AnwayCyr,sans-serif;font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:clamp(20px,2.4vw,32px);line-height:1;margin-bottom:8px}
+.wp-meta small{color:var(--mute)}
+.wp-time{color:var(--mute);font-variant-numeric:tabular-nums}.wp-time em{font-style:normal;color:var(--ink)}
+.wp-sc{color:var(--mute);transition:color .3s}.wp-sc:hover{color:var(--ink)}
+.wp-wave{grid-column:1/-1;position:relative;height:clamp(84px,9vw,120px);cursor:pointer;touch-action:none}
+.wp-wave canvas{width:100%;height:100%;display:block}
+.wp-wave .tip{position:absolute;top:-6px;transform:translateX(-50%);font:600 11px/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:.1em;color:var(--ink);opacity:0;transition:opacity .25s;pointer-events:none;background:var(--bg);padding:5px 7px;border:1px solid var(--line)}
+.wp-wave:hover .tip{opacity:1}
+@media(max-width:700px){.wp{grid-template-columns:auto minmax(0,1fr)}.wp-play{width:60px;height:60px}.wp-time{grid-column:1}.wp-sc{grid-column:2;justify-self:end}.wp-wave{order:-0;grid-row:2}}
 @media(max-width:900px){.player{grid-template-columns:1fr}.list{border-left:0;border-top:1px solid var(--line);max-height:none}.sc{grid-template-columns:1fr;gap:16px;padding:20px}.list button{padding:18px 20px}.screen .disc{width:64px;height:64px;margin:-32px;top:36%}.screen .pl{padding:16px 18px}.screen .pl b{font-size:20px}.screen .pl small{margin-bottom:8px}}
 
 /* live — 3D stage */
@@ -316,9 +330,12 @@ footer{padding-bottom:calc(100px + var(--sab))}}
       <div class="screen" id="screen"></div>
       <div class="list" id="list"></div>
     </div>
-    <div class="sc rv">
-      <div><b>KISS FM Session</b><small class="cap">SoundCloud</small></div>
-      <iframe loading="lazy" title="ANWAY — KISS FM Session" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/tamara-bortnik/anway-kiss-fm-session&color=%23a81c2c&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false"></iframe>
+    <div class="wp rv" id="wp">
+      <button class="wp-play" id="wpBtn" aria-label="Play / pause"><svg class="ia" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="ip" viewBox="0 0 24 24"><path d="M7 5h3.2v14H7zM13.8 5H17v14h-3.2z"/></svg></button>
+      <div class="wp-meta"><b>KISS FM Session</b><small class="cap">ANWAY</small></div>
+      <div class="wp-time cap"><em id="wpCur">00:00</em> / <span id="wpDur">21:00</span></div>
+      <a class="wp-sc cap" href="https://soundcloud.com/tamara-bortnik/anway-kiss-fm-session" target="_blank" rel="noopener">SoundCloud ↗</a>
+      <div class="wp-wave" id="wpWave"><canvas></canvas><span class="tip" id="wpTip">00:00</span></div>
     </div>
   </div>
 </section>
@@ -409,7 +426,7 @@ let useTrack=true;ha.addEventListener('error',()=>{useTrack=false});
 let soundOn=false;
 let actx=null,an=null,fd=null,bassS=0;
 const meter=()=>{let v=0;if(an&&soundOn&&!ha.paused){an.getByteFrequencyData(fd);for(let i=1;i<7;i++)v+=fd[i];v=Math.max(0,(v/6/255-.45)/.55)}
-  bassS+=(v-bassS)*(v>bassS?.5:.12);document.documentElement.style.setProperty('--bass',bassS.toFixed(3));requestAnimationFrame(meter)};
+  bassS+=(v-bassS)*(v>bassS?.5:.12);document.documentElement.style.setProperty('--bass',bassS.toFixed(3));window.anwayBass=bassS;requestAnimationFrame(meter)};
 const initA=()=>{if(actx||!window.AudioContext)return;try{actx=new AudioContext();const src=actx.createMediaElementSource(ha);an=actx.createAnalyser();an.fftSize=256;fd=new Uint8Array(an.frequencyBinCount);src.connect(an);an.connect(actx.destination)}catch(e){}};
 requestAnimationFrame(meter);
 /* lasers: thin beams with a hot core and soft glow, fanning from emitters; spread and brightness follow the bass */
@@ -443,6 +460,36 @@ const sound=on=>{soundOn=on;snd.classList.toggle('on',on);if(on&&useTrack){initA
   else{hv.muted=!on;if(on)hv.play().catch(()=>{})}};
 snd.addEventListener('click',()=>sound(!soundOn));
 const quiet=()=>{if(soundOn)sound(false)};
+
+/* set player: waveform of the KISS FM set, drives the same audio as the site sound */
+{const PK=[0.23,0.77,0.82,0.74,0.8,0.72,0.49,0.76,0.76,0.75,0.69,0.13,0.58,0.71,0.68,0.68,0.64,0.32,0.6,0.69,0.6,0.62,0.55,0.32,0.34,0.31,0.17,0.24,0.24,0.35,0.36,0.26,0.24,0.39,0.34,0.25,0.03,0.42,0.43,0.43,0.4,0.28,0.29,0.78,0.76,0.78,0.73,0.77,0.67,0.71,0.69,0.68,0.66,0.18,0.43,0.56,0.59,0.58,0.61,0.59,0.32,0.24,0.28,0.28,0.25,0.29,0.08,0.09,0.64,0.7,0.64,0.66,0.75,0.36,0.72,0.71,0.73,0.69,0.69,0.23,0.32,0.32,0.26,0.15,0.22,0.34,0.61,0.63,0.68,0.62,0.67,0.47,0.61,0.64,0.65,0.62,0.43,0.15,0.14,0.19,0.3,0.21,0.31,0.38,0.39,0.36,0.34,0.31,0.28,0.11,0.15,0.22,0.34,0.28,0.41,0.76,0.67,0.66,0.69,0.6,0.47,0.61,0.62,0.6,0.56,0.41,0.53,0.58,0.59,0.59,0.56,0.63,0.58,0.6,0.62,0.6,0.63,0.5,0.7,0.67,0.73,0.66,0.6,0.4,0.28,0.3,0.26,0.28,0.27,0.22,0.75,0.77,0.8,0.73,0.78,0.72,0.73,0.65,0.69,0.67,0.5,0.36,0.76,0.73,0.72,0.75,0.72,0.63,0.72,0.67,0.67,0.71,0.51,0.22,0.19,0.18,0.26,0.19,0.21,0.23,0.21,0.19,0.18,0.17,0.23,0.29,0.28,0.28,0.26,0.27,0.27,0.37,0.43,0.42,0.42,0.47,0.32,0.25,0.26,0.6,0.77,0.78,0.57,0.74,0.71,0.63,0.64,0.66,0.63,0.64,0.43,0.59,0.62,0.63,0.63,0.62,0.63,0.65,0.69,0.65,0.7,0.65,0.61,0.68,0.73,0.73,0.76,0.69,0.64,0.73,0.75,0.73,0.75,0.71,0.46,0.43,0.42,0.41,0.43,0.45,0.47,0.19,0.19,0.18,0.14,0.18,0.74,0.73,0.72,0.73,0.72,0.59,0.74,0.67,0.71,0.71,0.62,0.57,0.69,0.74,0.71,0.72,0.76,0.56,0.45,0.46,0.45,0.47,0.46,0.21,0.16,0.14,0.15,0.14,0.12,0.15,0.16,0.18,0.19,0.23,0.22,0.28,0.55,0.35,0.39,0.39,0.46,0.48,0.47,0.18,0.18,0.17,0.15,0.26,0.7,0.7,0.71,0.69,0.72,0.59,0.68,0.65,0.67,0.64,0.62,0.58,0.74,0.77,0.74,0.74,0.84,0.77,0.87,0.86,0.85,0.84,0.9,0.54,0.46,0.5,0.53,0.32,0.25,0.89,0.95,0.91,0.99,1.0,0.91,0.86,0.87,0.89,0.89,0.53,0.66,0.82,0.82,0.88,0.86,0.89,0.85,0.82,0.81,0.85,0.83,0.57,0.81,0.97,0.93,0.99,0.95,0.94,0.83,0.9,0.89,0.97,0.95,0.76,0.08,0.07,0.09,0.16,0.12,0.17,0.23,0.2,0.2,0.23,0.21,0.22,0.24,0.21,0.22,0.33,0.25,0.73,0.83,0.87,0.88,0.83,0.85,0.78,0.79,0.77,0.83,0.79,0.54,0.74,0.77,0.73,0.79,0.78,0.67,0.6,0.64,0.6,0.69,0.35,0.27,0.32,0.41,0.71,0.79,0.71,0.79,0.76,0.67,0.75,0.72,0.69,0.73,0.66,0.43,0.68,0.68,0.69,0.66,0.67,0.65,0.67,0.66,0.72,0.63,0.45,0.36,0.14,0.16,0.19,0.22,0.21,0.36,0.35,0.38,0.36,0.38,0.36,0.41,0.34,0.36,0.36,0.33,0.34,0.38,0.41,0.41,0.4,0.38,0.36,0.21,0.69,0.76,0.7,0.76,0.72,0.52,0.77,0.73,0.74,0.76,0.67,0.39,0.67,0.69,0.68,0.7,0.68,0.71,0.68,0.71,0.79,0.81,0.57,0.61,0.7,0.63,0.64,0.67,0.56,0.38,0.11];
+ const wp=$('#wp'),wv=$('#wpWave'),cv=wv.querySelector('canvas'),cx=cv.getContext('2d'),tip=$('#wpTip');
+ const fmt=x=>{x=Math.max(0,x|0);return String(x/60|0).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
+ const dur=()=>isFinite(ha.duration)&&ha.duration>0?ha.duration:1260;
+ let W=0,H=0,hov=-1,vis=false,drag=false;
+ const fit=()=>{const d=Math.min(devicePixelRatio||1,2);W=wv.clientWidth;H=wv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)};
+ new ResizeObserver(fit).observe(wv);fit();
+ const draw=()=>{if(!W)return;cx.clearRect(0,0,W,H);const bw=W<600?2:3,gap=W<600?2:2,n=Math.floor(W/(bw+gap)),mid=H*.68,pr=ha.currentTime/dur(),b=window.anwayBass||0;
+   const gP=cx.createLinearGradient(0,0,0,mid);gP.addColorStop(0,'#e0727e');gP.addColorStop(.5,'#b8283a');gP.addColorStop(1,'#7a1422');
+   for(let i=0;i<n;i++){const f=i/n,v=PK[Math.floor(f*PK.length)]||0,near=Math.max(0,1-Math.abs(f-pr)*n/14);
+     const h=Math.max(2,v*mid*.94*(1+(soundOn&&!ha.paused?b*.35*near:0))),x=i*(bw+gap);
+     const played=f<=pr,hv2=hov>=0&&f<=hov;
+     cx.fillStyle=played?gP:hv2?'rgba(236,230,226,.5)':'rgba(236,230,226,.2)';cx.globalAlpha=1;cx.fillRect(x,mid-h,bw,h);
+     cx.globalAlpha=.28;cx.fillRect(x,mid+2,bw,h*.42)}
+   cx.globalAlpha=1;const px=pr*W;cx.fillStyle='#ece6e2';cx.fillRect(px,0,1,H);
+   $('#wpCur').textContent=fmt(ha.currentTime);$('#wpDur').textContent=fmt(dur())};
+ const loop=()=>{if(vis)draw();requestAnimationFrame(loop)};requestAnimationFrame(loop);
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:0}).observe(wp);
+ const sync=()=>wp.classList.toggle('on',soundOn&&!ha.paused);ha.addEventListener('play',sync);ha.addEventListener('pause',sync);
+ $('#wpBtn').addEventListener('click',()=>{if(soundOn&&!ha.paused)sound(false);else sound(true);setTimeout(sync,50)});
+ const at=e=>{const r=wv.getBoundingClientRect();return Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))};
+ const seek=f=>{ha.currentTime=f*dur();if(!(soundOn&&!ha.paused))sound(true)};
+ wv.addEventListener('pointermove',e=>{hov=at(e);tip.style.left=hov*100+'%';tip.textContent=fmt(hov*dur());if(drag)ha.currentTime=hov*dur()});
+ wv.addEventListener('pointerleave',()=>{hov=-1});
+ wv.addEventListener('pointerdown',e=>{drag=true;wv.setPointerCapture(e.pointerId);seek(at(e))});
+ wv.addEventListener('pointerup',()=>{drag=false;if(!matchMedia('(pointer:fine)').matches)hov=-1});
+ ha.addEventListener('loadedmetadata',draw);
+ if(!useTrack)wp.style.display='none';ha.addEventListener('error',()=>{wp.style.display='none'});}
 
 /* reveal on scroll */
 let pend=[];
@@ -537,6 +584,60 @@ addEventListener('load',()=>{if(window.Lenis&&!matchMedia('(prefers-reduced-moti
 
 window.__stageReady=1;setLang(lang);show(0,false);rp();layout();
 }
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+/* 3D logo: the traced ANWAY path extruded in Three.js; face keeps the exact logo shape, burgundy metal sides, a red light that follows the bass */
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const h1=document.querySelector('.name');
+try{
+  const cv=document.createElement('canvas');cv.className='l3d';cv.setAttribute('aria-hidden','true');h1.appendChild(cv);
+  const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
+  r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.outputColorSpace=THREE.SRGBColorSpace;
+  const sc=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),.04).texture;sc.environmentIntensity=.55;
+  /* path → polygons; inner triangles of the two A's become holes */
+  const D=document.querySelector('#logo path').getAttribute('d');const polys=[];let p=null;
+  D.replace(/([MLHVZ])([^MLHVZ]*)/g,(m,c,a)=>{const n=a.trim().split(/[\s,]+/).filter(Boolean).map(Number);const l=p&&p[p.length-1];
+    if(c==='M'){p=[[n[0],n[1]]];polys.push(p)}else if(c==='L')p.push([n[0],n[1]]);else if(c==='H')p.push([n[0],l[1]]);else if(c==='V')p.push([l[0],n[0]])});
+  const inside=(pt,poly)=>{let o=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const[xi,yi]=poly[i],[xj,yj]=poly[j];if((yi>pt[1])!==(yj>pt[1])&&pt[0]<(xj-xi)*(pt[1]-yi)/(yj-yi)+xi)o=!o}return o};
+  const V=([x,y])=>new THREE.Vector2(x-1349,145.5-y);
+  const cen=q=>{let x=0,y=0;q.forEach(v=>{x+=v[0];y+=v[1]});return[x/q.length,y/q.length]};
+  const host=polys.map((q,i)=>polys.findIndex((o,k)=>k!==i&&inside(cen(q),o)));
+  const shapes=[];const by={};polys.forEach((q,i)=>{if(host[i]<0){by[i]=new THREE.Shape(q.map(V));shapes.push(by[i])}});
+  polys.forEach((q,i)=>{if(host[i]>=0)by[host[i]].holes.push(new THREE.Path(q.map(V)))});
+  const geo=new THREE.ExtrudeGeometry(shapes,{depth:64,bevelEnabled:true,bevelThickness:7,bevelSize:4,bevelOffset:-4,bevelSegments:4,curveSegments:1});
+  geo.translate(0,0,-32);
+  const face=new THREE.MeshStandardMaterial({color:0xece6e2,emissive:0x6d6563,roughness:.38,metalness:.15});
+  const side=new THREE.MeshStandardMaterial({color:0x5a0f19,emissive:0x1a0306,roughness:.28,metalness:.85});
+  const mesh=new THREE.Mesh(geo,[face,side]);const g=new THREE.Group();g.add(mesh);sc.add(g);
+  sc.add(new THREE.AmbientLight(0xffffff,.25));
+  const key=new THREE.DirectionalLight(0xfff1ee,1.6);key.position.set(-900,700,1600);sc.add(key);
+  const rim=new THREE.DirectionalLight(0xa81c2c,1.5);rim.position.set(1200,-500,-300);sc.add(rim);
+  const red=new THREE.PointLight(0xd02236,0,2600,1.4);red.position.set(0,0,420);sc.add(red);
+  const cam=new THREE.PerspectiveCamera(18,1,10,20000);const FOV=Math.tan(THREE.MathUtils.degToRad(9));
+  let W=0,H=0;const fit=()=>{W=cv.clientWidth;H=cv.clientHeight;if(!W)return;r.setSize(W,H,false);cam.aspect=W/H;
+    const span=2698*(W/h1.clientWidth);cam.position.set(0,0,(span/cam.aspect)/(2*FOV));cam.updateProjectionMatrix()};
+  new ResizeObserver(fit).observe(cv);fit();
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer:fine)').matches;
+  let mx=0,my=0,tx=0,ty=0,start=null,shown=false;
+  if(fine)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+  const ease=t=>1-Math.pow(1-Math.min(1,Math.max(0,t)),4);
+  const loop=now=>{requestAnimationFrame(loop);
+    if(document.hidden||scrollY>innerHeight*1.15)return;
+    if(start===null&&!document.body.classList.contains('lock'))start=now+250;
+    const t=now/1000,k=start===null?0:ease((now-start)/2200),b=window.anwayBass||0;
+    const idleY=rm?0:Math.sin(t*.35)*.06,idleX=rm?0:Math.sin(t*.27)*.025;
+    tx+=((fine?mx*.22:0)+idleY-tx)*.05;ty+=((fine?my*.12:0)+idleX-ty)*.05;
+    const sp=Math.min(1,scrollY/innerHeight);
+    g.rotation.y=tx+(1-k)*-.9;g.rotation.x=ty+sp*.4+(1-k)*.35;g.position.z=(1-k)*-900+b*40;
+    red.intensity=(.4+b*5.5)*k;red.position.x=Math.sin(t*.6)*1100;red.position.y=Math.cos(t*.45)*120;
+    side.emissive.setRGB(.1+b*.35,.012+b*.02,.02+b*.04);
+    r.render(sc,cam);
+    if(!shown){shown=true;h1.classList.add('three')}};
+  requestAnimationFrame(loop);
+}catch(e){console.warn('3D logo off',e)}
 </script>
 </body>
 </html>
