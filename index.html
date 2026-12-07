@@ -30,7 +30,7 @@ LAYOUT: hero → what she plays → how she plays → photos → Booking + where
 */
 :root{--bg:#0a0405;--bg2:#14070a;--wine:#5a0f19;--wined:#24060b;--bass:0;--ink:#ece6e2;--mute:#aca29e;--red:#a81c2c;--line:rgba(236,230,226,.11);--ease:cubic-bezier(.16,1,.3,1);--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:80px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 body.lock{overflow:hidden}
@@ -457,7 +457,6 @@ footer{padding-bottom:calc(100px + var(--sab))}}
 <div class="mbar cap" id="mbar"><a href="#music" data-t="listen">Слухати</a><a class="r" href="#booking">Booking</a></div>
 <div class="lb" id="lb" role="dialog" aria-label="Photo"><img alt=""><button class="cap" data-t="close">Закрити</button></div>
 
-<script src="vendor/lenis.min.js" defer></script>
 <script>
 {
 const T={
@@ -602,9 +601,9 @@ const quiet=()=>{if(soundOn)sound(false)};
  setInterval(()=>{const on=soundOn&&!ha.paused;sy.classList.toggle('on',on);tx.dataset.t=on?'soundOff':'soundOn';tx.textContent=T[lang][tx.dataset.t];tm.textContent=on?'KISS FM Session · '+f(ha.currentTime):''},500);}
 
 /* reveal on scroll */
-let pend=[];
-const check=()=>{const H=innerHeight;pend=pend.filter(el=>{const r=el.getBoundingClientRect();if(r.top<H*.92){el.classList.add('in');return false}return true})};
-const reveal=()=>{pend=$$('.rv:not(.in)');check()};
+const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+const check=()=>{};
+const reveal=()=>{$$('.rv:not(.in)').forEach(el=>rvIO.observe(el))};
 
 /* gate */
 const gate=$('#gate'),bar=$('#bar');const t0=performance.now();
@@ -616,7 +615,7 @@ $('#enterSilent').addEventListener('click',()=>enter(false));
 
 /* nav, menu, mobile bar */
 const nav=$('#nav'),mbar=$('#mbar'),hn=$('.name');
-const onScroll=()=>{const y=scrollY;nav.classList.toggle('on',y>40);mbar.classList.toggle('on',y>innerHeight*.8);check()};
+let sTick=false,navOn=null,barOn=null;const onScroll=()=>{if(sTick)return;sTick=true;requestAnimationFrame(()=>{sTick=false;const y=scrollY,a=y>40,b=y>innerHeight*.8;if(a!==navOn){navOn=a;nav.classList.toggle('on',a)}if(b!==barOn){barOn=b;mbar.classList.toggle('on',b)}})};
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',check);onScroll();
 $('#burger').addEventListener('click',()=>document.body.classList.toggle('menu'));
 $$('#mmenu a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('menu')));
@@ -693,8 +692,6 @@ if(matchMedia('(pointer:fine)').matches){let x=innerWidth/2,y=innerHeight/2,cx=x
   const loop=()=>{cx+=(x-cx)*.18;cy+=(y-cy)*.18;c.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)};loop()}
 
 /* smooth scroll (desktop) */
-addEventListener('load',()=>{if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&matchMedia('(pointer:fine)').matches){const lenis=new Lenis({lerp:.085});lenis.on('scroll',onScroll);const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);
-  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=a.getAttribute('href');if(t.length>1){e.preventDefault();lenis.scrollTo(t,{offset:-60,duration:1.6})}}))}});
 
 window.__stageReady=1;setLang(lang);show(0,false);rp();layout();
 }
