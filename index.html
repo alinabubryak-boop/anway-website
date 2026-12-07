@@ -8,7 +8,7 @@
 <meta property="og:title" content="ANWAY — Official">
 <meta property="og:description" content="Melodic techno · Afro house · Indie dance. Booking.">
 <meta property="og:image" content="img/stage-dante.jpg">
-<meta name="theme-color" content="#050404">
+<meta name="theme-color" content="#0a0405">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23050404'/%3E%3Cpath d='M26 14 8 50h13l3-5h16l3 5h13L38 14zm6 13 5 10h-10z' fill='%23ff1a2d' fill-rule='evenodd'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,7 +21,7 @@ PICTURE: her Dante set playing full-bleed with sound, red-graded, the traced ori
 COLOUR and TYPE: black #050404, bone #ece6e2, red only as light #ff1a2d; the logo itself (SVG), Archivo expanded heavy to match it, Inter Tight for text.
 LAYOUT: hero → what she plays → how she plays → photos → Booking + where to find her.
 */
-:root{--bg:#050404;--bg2:#0b0808;--ink:#ece6e2;--mute:#8d8380;--red:#ff1a2d;--line:rgba(236,230,226,.11);--ease:cubic-bezier(.16,1,.3,1);--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom);color-scheme:dark}
+:root{--bg:#0a0405;--bg2:#14070a;--wine:#5a0f19;--wined:#24060b;--bass:0;--ink:#ece6e2;--mute:#8d8380;--red:#ff1a2d;--line:rgba(236,230,226,.11);--ease:cubic-bezier(.16,1,.3,1);--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
@@ -55,7 +55,7 @@ h2{font-size:clamp(40px,7vw,112px);margin:0}
 /* gate */
 .gate{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;text-align:center;padding:24px;transition:clip-path 1.4s var(--ease);clip-path:inset(0 0 0 0)}
 .gate.out{clip-path:inset(0 0 100% 0)}
-.gate .glowbg{position:absolute;inset:0;background:radial-gradient(50% 40% at 50% 50%,rgba(255,26,45,.2),transparent 70%);pointer-events:none}
+.gate .glowbg{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 50%,rgba(122,20,34,.55),transparent 75%);pointer-events:none}
 .gate-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:40px;width:min(760px,86vw)}
 .gate .lg{width:100%;overflow:hidden}
 .gate .lg svg{transform:translateY(110%);transition:transform 1.3s var(--ease)}
@@ -101,11 +101,11 @@ body.menu .mmenu{clip-path:inset(0 0 0 0);visibility:visible}
 /* hero */
 .hero{position:relative;height:100svh;min-height:600px;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;filter:grayscale(1) contrast(1.3) brightness(.62);transform:scale(1.08)}
-.hero .tint{position:absolute;inset:0;z-index:-2;background:#c00012;mix-blend-mode:multiply}
+.hero .tint{position:absolute;inset:0;z-index:-2;background:#9a1023;mix-blend-mode:multiply}
 .hero .shade{position:absolute;inset:0;z-index:-1;background:radial-gradient(80% 60% at 50% 40%,transparent,rgba(5,4,4,.7)),linear-gradient(180deg,rgba(5,4,4,.6),transparent 30%,transparent 55%,var(--bg))}
 .hero-top{position:absolute;top:calc(108px + var(--sat));left:max(5vw,20px);right:max(5vw,20px);display:flex;justify-content:space-between;gap:20px;color:#cfc4c0}
 .hero-in{padding:0 max(5vw,20px) calc(clamp(30px,5vw,60px) + var(--sab))}
-.name{margin:0;filter:drop-shadow(0 0 50px rgba(255,26,45,.45))}
+.name{margin:0;filter:drop-shadow(0 0 calc(34px + var(--bass)*90px) rgba(255,26,45,calc(.32 + var(--bass)*.55)))}
 .name svg{color:var(--ink)}
 .hero-row{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:clamp(22px,3vw,36px);border-top:1px solid var(--line);padding-top:22px}
 .res{display:flex;gap:10px 28px;flex-wrap:wrap;color:#cfc4c0}
@@ -113,7 +113,7 @@ body.menu .mmenu{clip-path:inset(0 0 0 0);visibility:visible}
 .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
 @media(max-width:760px){.hero video{object-position:46% 50%}.hero-top .r{display:none}.hero-cta{width:100%}.hero-cta .btn{flex:1;padding:0 14px}}
 
-.ticker{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap}
+.ticker{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;background:var(--wined)}
 .ticker div{display:inline-flex;animation:tick 50s linear infinite}
 .ticker span{display:inline-flex;align-items:center;gap:40px;padding:24px 20px;font-size:clamp(20px,2.6vw,36px)}
 .ticker span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red)}
@@ -124,7 +124,7 @@ body.menu .mmenu{clip-path:inset(0 0 0 0);visibility:visible}
 .rv.in{opacity:1;transform:none}
 
 /* music */
-.music{background:var(--bg2);border-bottom:1px solid var(--line)}
+.music{background:linear-gradient(180deg,var(--wined),#170609 40%,var(--bg));border-bottom:1px solid var(--line)}
 .head{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap;margin-bottom:56px}
 .player{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);border:1px solid var(--line)}
 .screen{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
@@ -152,21 +152,36 @@ body.menu .mmenu{clip-path:inset(0 0 0 0);visibility:visible}
 .sc iframe{width:100%;height:120px;border:0}
 @media(max-width:900px){.player{grid-template-columns:1fr}.list{border-left:0;border-top:1px solid var(--line);max-height:none}.sc{grid-template-columns:1fr;gap:16px;padding:20px}.list button{padding:18px 20px}.screen .disc{width:64px;height:64px;margin:-32px;top:36%}.screen .pl{padding:16px 18px}.screen .pl b{font-size:20px}.screen .pl small{margin-bottom:8px}}
 
-/* live */
-.live-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
-.clip{all:unset;cursor:pointer;position:relative;overflow:hidden;background:#000;display:block}
-.clip video{width:100%;height:100%;object-fit:cover;filter:grayscale(.3);transition:filter 1s,transform 1.6s var(--ease)}
-.clip:hover video{transform:scale(1.03);filter:none}
-.clip.playing video{filter:none;transform:none}
-.clip .ov{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:clamp(18px,2.4vw,30px);background:linear-gradient(0deg,rgba(5,4,4,.85),transparent 55%);transition:opacity .6s;text-align:left}
-.clip.playing .ov{opacity:0}
-.clip .ov b{display:block;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:clamp(18px,2vw,28px);line-height:1;margin-bottom:10px}
-.clip .ov small{color:#d6ccc8}
-.clip .ico{width:60px;height:60px;border-radius:50%;border:1px solid rgba(255,255,255,.5);display:grid;place-items:center;flex:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.clip .ico svg{width:15px;fill:#fff;margin-left:3px}
-.clip.h{aspect-ratio:16/9}
-.clip.v{grid-row:span 2}
-@media(max-width:800px){.live-grid{grid-template-columns:1fr}.clip.v{grid-row:auto;aspect-ratio:4/5}}
+/* live — 3D stage */
+.live{background:radial-gradient(80% 60% at 50% 70%,#2a070d,var(--bg) 75%);overflow:hidden}
+.stage{--pw:clamp(210px,25vw,390px);position:relative;height:clamp(520px,80vh,840px);perspective:1300px;perspective-origin:50% 40%;isolation:isolate;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.stage:active{cursor:grabbing}
+.floor{position:absolute;left:-60%;right:-60%;bottom:0;height:62%;transform:rotateX(80deg);transform-origin:50% 100%;background:repeating-linear-gradient(90deg,rgba(255,40,60,.5) 0 1px,transparent 1px 90px),repeating-linear-gradient(0deg,rgba(255,40,60,.5) 0 1px,transparent 1px 90px);-webkit-mask-image:linear-gradient(to top,#000 5%,transparent 90%);mask-image:linear-gradient(to top,#000 5%,transparent 90%);animation:floor 3.2s linear infinite;opacity:calc(.3 + var(--bass)*.7);z-index:-1}
+@keyframes floor{to{background-position:0 0,0 90px}}
+.beam{position:absolute;top:-30%;left:50%;width:70vw;height:150%;transform-origin:50% 0;background:linear-gradient(rgba(255,50,70,.5),rgba(255,26,45,.08) 60%,transparent 85%);clip-path:polygon(49% 0,51% 0,100% 100%,0 100%);filter:blur(18px);mix-blend-mode:screen;animation:sweep 10s ease-in-out infinite alternate;opacity:calc(.28 + var(--bass)*.6);pointer-events:none;z-index:-1}
+.beam.b2{animation-delay:-5s;animation-duration:13s}
+@keyframes sweep{from{transform:translateX(-50%) rotate(-30deg)}to{transform:translateX(-50%) rotate(30deg)}}
+.ring{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.2s var(--ease)}
+.panel{all:unset;position:absolute;left:50%;top:44%;width:var(--pw);aspect-ratio:3/4;margin-left:calc(var(--pw) / -2);background:#000;cursor:pointer;transform:translate3d(var(--x,0),-50%,var(--z,0)) rotateY(var(--ry,0deg));transition:transform 1.2s var(--ease),filter 1.2s,opacity 1.2s;filter:brightness(var(--b,1)) saturate(var(--s,1));opacity:var(--o,1);-webkit-box-reflect:below 16px linear-gradient(transparent 60%,rgba(0,0,0,.28))}
+.panel video{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.panel::before{content:"";position:absolute;inset:0;z-index:1;background:#8e1426;mix-blend-mode:color;opacity:.6;transition:opacity 1.2s;pointer-events:none}
+.panel.on::before{opacity:.38}
+.panel.sound::before{opacity:.12}
+.panel .pp{z-index:2}
+.panel::after{content:"";position:absolute;inset:0;border:1px solid rgba(255,235,235,.12);transition:box-shadow 1.2s,border-color 1.2s;pointer-events:none}
+.panel.on::after{border-color:rgba(255,60,80,.55);box-shadow:0 0 calc(50px + var(--bass)*60px) rgba(255,26,45,.45),inset 0 0 40px rgba(255,26,45,.15)}
+.panel .pp{position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px;border-radius:50%;display:grid;place-items:center;background:rgba(10,4,5,.35);border:1px solid rgba(255,255,255,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transform:scale(.8);transition:opacity .6s,transform .6s var(--ease),background .4s}
+.panel.on .pp{opacity:1;transform:none}
+.panel.on:hover .pp{background:var(--red);border-color:var(--red)}
+.panel .pp svg{width:22px;fill:none;stroke:#fff;stroke-width:1.5}
+.panel.sound .pp{opacity:0}
+.panel.sound:hover .pp{opacity:1}
+.stage-ui{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:24px;align-items:end;border-top:1px solid var(--line);padding-top:26px;margin-top:-30px;position:relative;z-index:2}
+.stage-ui b{display:block;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:clamp(22px,3vw,44px);line-height:1;margin-bottom:10px}
+.stage-ui small{color:var(--mute)}
+.stage-ui .num{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:500;color:var(--mute);font-size:14px;letter-spacing:.1em}
+.stage-ui .num em{font-style:normal;color:var(--ink)}
+@media(max-width:700px){.stage{--pw:58vw;height:min(118vw,560px);perspective:900px}.stage-ui{grid-template-columns:minmax(0,1fr) auto;margin-top:-10px}.stage-ui .arrows{display:none}.beam{width:120vw}}
 
 /* gallery */
 .rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(5vw,20px) 6px;scroll-padding-inline:max(5vw,20px);scrollbar-width:none;overscroll-behavior-x:contain}
@@ -187,8 +202,9 @@ body.menu .mmenu{clip-path:inset(0 0 0 0);visibility:visible}
 .lb button{all:unset;cursor:pointer;position:absolute;top:calc(18px + var(--sat));right:20px;padding:14px}
 
 /* booking */
-.book{position:relative;overflow:hidden;isolation:isolate;text-align:center;border-top:1px solid var(--line)}
-.book::before{content:"";position:absolute;left:50%;top:50%;width:120vw;height:90vw;max-height:1100px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,26,45,.3),rgba(255,26,45,.06) 55%,transparent);z-index:-1;animation:breathe 7s ease-in-out infinite}
+.book{position:relative;overflow:hidden;isolation:isolate;text-align:center;background:linear-gradient(180deg,var(--bg),var(--wine) 30%,#3f0a12)}
+.book .lab{color:rgba(255,235,235,.7)}.book .sub{color:rgba(255,235,235,.8)!important}.book .socials,.book .socials a{border-color:rgba(255,235,235,.16)!important}.book .socials small{color:rgba(255,235,235,.6)}
+.book::before{content:"";position:absolute;left:50%;top:50%;width:120vw;height:90vw;max-height:1100px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,40,60,.35),rgba(255,26,45,.08) 55%,transparent);z-index:-1;animation:breathe 7s ease-in-out infinite}
 @keyframes breathe{50%{opacity:.6;transform:translate(-50%,-50%) scale(.92)}}
 .book .lab{justify-content:center}
 .book h2{font-size:clamp(52px,12vw,200px)}
@@ -300,13 +316,20 @@ footer{padding-bottom:calc(100px + var(--sab))}}
   </div>
 </section>
 
-<section class="band" id="live">
+<section class="band live" id="live">
   <div class="wrap">
-    <div class="head"><div><div class="lab cap rv" data-t="lLab">Як вона грає</div><h2 class="wd rv">Live</h2></div></div>
-    <div class="live-grid">
-      <button class="clip h rv" data-src="media/live-dante-2.mp4" data-poster="media/live-dante-2.jpg"><span class="ov"><span><b>Dante Nightclub</b><small class="cap" data-t="c1">Чернівці · Live-сет</small></span><span class="ico"><svg viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z"/></svg></span></span></button>
-      <button class="clip v rv" data-src="media/favourite-id.mp4" data-poster="media/favourite-id.jpg"><span class="ov"><span><b>Favourite ID</b><small class="cap">Reels</small></span><span class="ico"><svg viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z"/></svg></span></span></button>
-      <button class="clip h rv" data-src="media/live-dante-1.mp4" data-poster="media/live-dante-1.jpg"><span class="ov"><span><b>Dante Nightclub</b><small class="cap" data-t="c3">Чернівці · Live-сет</small></span><span class="ico"><svg viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z"/></svg></span></span></button>
+    <div class="head" style="margin-bottom:10px"><div><div class="lab cap rv" data-t="lLab">Як вона грає</div><h2 class="wd rv">Live</h2></div></div>
+  </div>
+  <div class="stage" id="stage" tabindex="0" aria-label="Live videos">
+    <div class="beam"></div><div class="beam b2"></div>
+    <div class="floor"></div>
+    <div class="ring" id="ring"></div>
+  </div>
+  <div class="wrap">
+    <div class="stage-ui">
+      <div><b id="stT">Dante Nightclub</b><small class="cap" id="stS"></small></div>
+      <div class="num"><em id="stN">01</em> / <span id="stC">04</span></div>
+      <div class="arrows"><button id="lPrev" aria-label="Previous video"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="lNext" aria-label="Next video"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </div>
   </div>
 </section>
@@ -345,8 +368,8 @@ footer{padding-bottom:calc(100px + var(--sab))}}
 <script>
 {
 const T={
- uk:{enterSound:"Увійти зі звуком",enterSilent:"Без звуку",nMusic:"Музика",nGallery:"Фото",resident:"Резидентка",listen:"Слухати",mLab:"Мікси та сети",allMixes:"Усі мікси на YouTube",lLab:"Як вона грає",c1:"Чернівці · Live-сет",c3:"Чернівці · Live-сет",bP:"Клуби · Фестивалі · Приватні події · Радіо · Бренди",write:"Написати",copy:"Скопіювати пошту",copied:"Скопійовано",close:"Закрити",play:"PLAY",view:"VIEW",ticks:["Dante Nightclub","Black Lotus","Yoki","KISS FM","Melodic techno","Afro house","Indie dance","Чернівці"]},
- en:{enterSound:"Enter with sound",enterSilent:"Enter without sound",nMusic:"Music",nGallery:"Photo",resident:"Resident",listen:"Listen",mLab:"Mixes & sets",allMixes:"All mixes on YouTube",lLab:"On the decks",c1:"Chernivtsi · Live set",c3:"Chernivtsi · Live set",bP:"Clubs · Festivals · Private events · Radio · Brands",write:"Write an email",copy:"Copy email",copied:"Copied",close:"Close",play:"PLAY",view:"VIEW",ticks:["Dante Nightclub","Black Lotus","Yoki","KISS FM","Melodic techno","Afro house","Indie dance","Chernivtsi"]}
+ uk:{enterSound:"Увійти зі звуком",enterSilent:"Без звуку",nMusic:"Музика",nGallery:"Фото",resident:"Резидентка",listen:"Слухати",mLab:"Мікси та сети",allMixes:"Усі мікси на YouTube",lLab:"Як вона грає",liveSub:"Чернівці · Live-сет",reels:"З діджей-буки",bP:"Клуби · Фестивалі · Приватні події · Радіо · Бренди",write:"Написати",copy:"Скопіювати пошту",copied:"Скопійовано",close:"Закрити",play:"PLAY",view:"VIEW",ticks:["Dante Nightclub","Black Lotus","Yoki","KISS FM","Melodic techno","Afro house","Indie dance","Чернівці"]},
+ en:{enterSound:"Enter with sound",enterSilent:"Enter without sound",nMusic:"Music",nGallery:"Photo",resident:"Resident",listen:"Listen",mLab:"Mixes & sets",allMixes:"All mixes on YouTube",lLab:"On the decks",liveSub:"Chernivtsi · Live set",reels:"From the booth",bP:"Clubs · Festivals · Private events · Radio · Brands",write:"Write an email",copy:"Copy email",copied:"Copied",close:"Close",play:"PLAY",view:"VIEW",ticks:["Dante Nightclub","Black Lotus","Yoki","KISS FM","Melodic techno","Afro house","Indie dance","Chernivtsi"]}
 };
 const mixes=[
  ["hXNKPhuipCA","Leave No Trace","Melodic techno"],
@@ -369,6 +392,7 @@ const setLang=l=>{
   $$('[data-t]').forEach(el=>{const v=T[l][el.dataset.t];if(v!=null)el.textContent=v});
   $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
   const t=T[l].ticks;$('#tick').innerHTML=[...t,...t].map(x=>`<span>${x}</span>`).join('');
+  if(window.__stageReady)layout();
   list.innerHTML=mixes.map(([id,ti,g],i)=>`<button data-i="${i}" class="${i===cur?'on':''}"><span class="t">${ti}</span><span class="g cap">${g}</span></button>`).join('');
 };
 $$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
@@ -377,7 +401,11 @@ $$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l
 const hv=$('#heroV'),ha=$('#heroA'),snd=$('#snd');
 let useTrack=true;ha.addEventListener('error',()=>{useTrack=false});
 let soundOn=false;
-const sound=on=>{soundOn=on;snd.classList.toggle('on',on);
+let actx=null,an=null,fd=null,bassS=0;
+const meter=()=>{let v=0;if(an&&soundOn&&!ha.paused){an.getByteFrequencyData(fd);for(let i=1;i<7;i++)v+=fd[i];v=Math.max(0,(v/6/255-.45)/.55)}
+  bassS+=(v-bassS)*(v>bassS?.5:.12);document.documentElement.style.setProperty('--bass',bassS.toFixed(3));requestAnimationFrame(meter)};
+const initA=()=>{if(actx||!window.AudioContext)return;try{actx=new AudioContext();const src=actx.createMediaElementSource(ha);an=actx.createAnalyser();an.fftSize=256;fd=new Uint8Array(an.frequencyBinCount);src.connect(an);an.connect(actx.destination);meter()}catch(e){}};
+const sound=on=>{soundOn=on;snd.classList.toggle('on',on);if(on&&useTrack){initA();if(actx)actx.resume()}
   if(useTrack){hv.muted=true;if(on){ha.volume=0;ha.play().then(()=>{let v=0;const f=setInterval(()=>{v=Math.min(1,v+.05);ha.volume=v;if(v>=1)clearInterval(f)},60)}).catch(()=>{useTrack=false;sound(on)})}else ha.pause()}
   else{hv.muted=!on;if(on)hv.play().catch(()=>{})}};
 snd.addEventListener('click',()=>sound(!soundOn));
@@ -403,11 +431,40 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',che
 $('#burger').addEventListener('click',()=>document.body.classList.toggle('menu'));
 $$('#mmenu a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('menu')));
 
-/* live clips */
-const clips=$$('.clip');
-const pauseClips=except=>clips.forEach(c=>{const v=c.querySelector('video');if(v&&v!==except){v.pause();c.classList.remove('playing')}});
-clips.forEach(c=>{const v=document.createElement('video');v.src=c.dataset.src;v.poster=c.dataset.poster;v.preload='none';v.playsInline=true;v.loop=true;c.prepend(v);c.dataset.cur='play';
-  c.addEventListener('click',()=>{pauseClips(v);if(v.paused){quiet();v.muted=false;v.play().catch(()=>{});c.classList.add('playing')}else{v.pause();c.classList.remove('playing')}})});
+/* live — 3D stage */
+const lv=[
+ {src:"media/live-dante-2.mp4",poster:"media/live-dante-2.jpg",t:"Dante Nightclub",s:"liveSub"},
+ {src:"media/favourite-id.mp4",poster:"media/favourite-id.jpg",t:"Favourite ID",s:"reels"},
+ {src:"media/live-dante-1.mp4",poster:"media/live-dante-1.jpg",t:"Dante Nightclub",s:"liveSub"},
+ {src:"media/live-dante-3.mp4",poster:"media/live-dante-3.jpg",t:"Dante Nightclub",s:"liveSub"}
+];
+const ring=$('#ring'),stage=$('#stage');let act=1,inView=false;
+ring.innerHTML=lv.map((v,i)=>`<button class="panel" data-i="${i}" data-cur="play" aria-label="${v.t}"><video src="${v.src}" poster="${v.poster}" muted loop playsinline preload="${i<2?'auto':'metadata'}"></video><span class="pp"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zM16 8.5a5 5 0 010 7M19 5.5a9 9 0 010 13"/></svg></span></button>`).join('');
+const panels=$$('.panel');$('#stC').textContent=String(lv.length).padStart(2,'0');
+const pauseClips=()=>panels.forEach(p=>{const v=p.querySelector('video');v.muted=true;p.classList.remove('sound');if(!p.classList.contains('on')||!inView)v.pause()});
+const layout=()=>{const pw=panels[0].offsetWidth,mob=innerWidth<700;
+  panels.forEach((p,k)=>{const d=k-act,ad=Math.abs(d),v=p.querySelector('video');
+    p.style.setProperty('--x',(d*pw*(mob?.62:.82))+'px');p.style.setProperty('--z',(-ad*(mob?180:300))+'px');
+    p.style.setProperty('--ry',(d===0?0:-Math.sign(d)*(mob?42:36))+'deg');p.style.setProperty('--b',d===0?1:.42);p.style.setProperty('--s',d===0?1:.5);
+    p.style.setProperty('--o',ad>2?0:1);p.style.zIndex=10-ad;p.classList.toggle('on',d===0);
+    if(d===0&&inView){v.play().catch(()=>{})}else{if(d!==0){v.muted=true;p.classList.remove('sound')}v.pause()}});
+  const it=lv[act];$('#stT').textContent=it.t;$('#stS').textContent=T[lang][it.s];$('#stN').textContent=String(act+1).padStart(2,'0')};
+const go=i=>{act=(i+lv.length)%lv.length;layout()};
+$('#lPrev').onclick=()=>go(act-1);$('#lNext').onclick=()=>go(act+1);
+let dx0=null,moved=false;
+stage.addEventListener('pointerdown',e=>{dx0=e.clientX;moved=false});
+stage.addEventListener('pointermove',e=>{if(dx0!==null&&Math.abs(e.clientX-dx0)>8)moved=true;
+  if(matchMedia('(pointer:fine)').matches){const r=stage.getBoundingClientRect();const mx=(e.clientX-r.left)/r.width-.5,my=(e.clientY-r.top)/r.height-.5;ring.style.transform=`rotateY(${mx*8}deg) rotateX(${-my*5}deg)`}});
+stage.addEventListener('pointerleave',()=>{ring.style.transform=''});
+addEventListener('pointerup',e=>{if(dx0===null)return;const dx=e.clientX-dx0;dx0=null;if(Math.abs(dx)>50)go(act+(dx<0?1:-1))});
+ring.addEventListener('click',e=>{const p=e.target.closest('.panel');if(!p||moved)return;const i=+p.dataset.i;
+  if(i!==act){go(i);return}
+  const v=p.querySelector('video');
+  if(p.classList.contains('sound')){v.muted=true;p.classList.remove('sound')}
+  else{quiet();v.muted=false;v.play().catch(()=>{});p.classList.add('sound')}});
+stage.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(act+1);if(e.key==='ArrowLeft')go(act-1)});
+new IntersectionObserver(es=>{inView=es[0].isIntersecting;layout();if(!inView)pauseClips()},{threshold:.2}).observe(stage);
+addEventListener('resize',layout);
 
 /* music */
 const show=(i,go)=>{cur=i;const [id,ti,g]=mixes[i];
@@ -445,7 +502,7 @@ if(matchMedia('(pointer:fine)').matches){let x=innerWidth/2,y=innerHeight/2,cx=x
 addEventListener('load',()=>{if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&matchMedia('(pointer:fine)').matches){const lenis=new Lenis({lerp:.085});lenis.on('scroll',onScroll);const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);
   $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=a.getAttribute('href');if(t.length>1){e.preventDefault();lenis.scrollTo(t,{offset:-60,duration:1.6})}}))}});
 
-setLang(lang);show(0,false);rp();
+window.__stageReady=1;setLang(lang);show(0,false);rp();layout();
 }
 </script>
 </body>
