@@ -14,6 +14,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://anway.com.ua/">
 <meta name="theme-color" content="#0a0405">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23050404'/%3E%3Cpath d='M26 14 8 50h13l3-5h16l3 5h13L38 14zm6 13 5 10h-10z' fill='%23a81c2c' fill-rule='evenodd'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,7 +54,8 @@ h2{font-size:clamp(40px,7vw,112px);margin:0}
 .btn.glow:hover{background:var(--red);color:#fff}
 
 /* lasers */
-#lz{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none;mix-blend-mode:screen}
+#lz{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
+@media(max-width:760px),(hover:none){#lz{display:none}}
 @font-face{font-family:AnwayCyr;font-style:normal;font-weight:100 900;font-display:swap;src:url(https://fonts.gstatic.com/s/unbounded/v12/Yq6F-LOTXCb04q32xlpat-6uR42XTqtG68b2447NgdyOV0c1bY8p.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 /* grain + cursor */
 .grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
@@ -79,7 +82,7 @@ html:not(.js) .gate{display:none}
 
 /* nav */
 nav{position:fixed;inset:0 0 auto;z-index:60;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:calc(20px + var(--sat)) max(5vw,20px) 20px;transition:background .6s,padding .6s var(--ease),border-color .6s;border-bottom:1px solid transparent}
-nav.on{background:rgba(5,4,4,.72);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);padding-block:calc(12px + var(--sat)) 12px;border-color:var(--line)}
+nav.on{background:rgba(5,4,4,.9);padding-block:calc(12px + var(--sat)) 12px;border-color:var(--line)}
 .logo{width:118px;display:block}
 nav ul{display:flex;gap:36px;list-style:none;margin:0;padding:0}
 nav ul a{color:var(--mute);transition:color .3s}
@@ -109,7 +112,7 @@ body.menu .mmenu{clip-path:inset(0 0 0 0);visibility:visible}
 
 /* hero */
 .hero{position:relative;height:100svh;min-height:600px;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;filter:grayscale(1) contrast(1.3) brightness(.82);transform:rotate(2deg) scale(1.1)}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;}
 .hero .tint{position:absolute;inset:0;z-index:-2;background:#9a1023;mix-blend-mode:multiply}
 .hero .spot{position:absolute;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse 20% 34% at 51% 42%,rgba(255,255,255,.55),rgba(255,255,255,.18) 50%,transparent 72%);mix-blend-mode:overlay}
 @media(max-width:760px){.hero .spot{background:radial-gradient(ellipse 46% 28% at 50% 44%,rgba(255,255,255,.55),rgba(255,255,255,.18) 50%,transparent 72%)}}
@@ -203,23 +206,36 @@ body.menu .mmenu{clip-path:inset(0 0 0 0);visibility:visible}
 .sym-btn .eq{display:flex;gap:2px;align-items:flex-end;height:12px}.sym-btn .eq i{width:2px;height:12px;background:var(--red);transform-origin:bottom;transform:scaleY(.25)}
 .sym.on .sym-btn .eq i{animation:eq .9s ease-in-out infinite alternate}.sym.on .sym-btn .eq i:nth-child(2){animation-delay:-.3s}.sym.on .sym-btn .eq i:nth-child(3){animation-delay:-.6s}
 .sym-t{color:var(--mute);font-variant-numeric:tabular-nums}
+.bio{position:absolute;inset:0;z-index:1;display:flex;align-items:center;pointer-events:none;opacity:var(--bo,0);transform:translateY(calc((1 - var(--bo,0))*24px))}
+.bio-in{max-width:min(420px,32vw)}
+.bio-l{margin:22px 0 0;font-size:clamp(22px,1.9vw,30px);line-height:1.25;color:var(--ink);font-weight:400;letter-spacing:-.01em;text-wrap:balance}
+.bio-t{margin:16px 0 0;font-size:clamp(15px,1.05vw,17px);line-height:1.7;color:#b9afab;font-weight:300;text-wrap:pretty}
+@media(max-width:760px){
+.bio{align-items:stretch;padding:calc(78px + var(--sat)) 20px calc(92px + var(--sab))}
+.bio-in{max-width:none;width:100%;display:flex;flex-direction:column;justify-content:space-between}
+.bio-top{padding-bottom:40px;background:linear-gradient(180deg,rgba(10,4,5,.92) 55%,rgba(10,4,5,0));margin:0 -20px;padding-inline:20px}
+.bio-bot{padding-top:46px;background:linear-gradient(0deg,rgba(10,4,5,.95) 62%,rgba(10,4,5,0));margin:0 -20px;padding-inline:20px}
+.bio-l{font-size:22px;line-height:1.22;margin-top:12px}
+.bio-t{font-size:14px;line-height:1.62;margin:0;color:#c9bfbb}
+.sym-ui{display:none}
+.sym-pin canvas{transform:translateY(calc(var(--bo,0)*2%))}}
 @media(max-width:760px){.sym-ui{bottom:calc(104px + var(--sab))}.sym{height:150vh}.sym-word{left:-40%;width:180%;margin-top:-9.5%}}
 /* live — 3D stage */
 .live{background:radial-gradient(80% 60% at 50% 70%,#2a070d,var(--bg) 75%);overflow:hidden}
 .stage{--pw:clamp(210px,25vw,390px);position:relative;height:clamp(520px,80vh,840px);perspective:1300px;perspective-origin:50% 40%;isolation:isolate;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .stage:active{cursor:grabbing}
-.floor{position:absolute;left:-60%;right:-60%;bottom:0;height:62%;transform:rotateX(80deg);transform-origin:50% 100%;background:repeating-linear-gradient(90deg,rgba(180,34,50,.5) 0 1px,transparent 1px 90px),repeating-linear-gradient(0deg,rgba(180,34,50,.5) 0 1px,transparent 1px 90px);-webkit-mask-image:linear-gradient(to top,#000 5%,transparent 90%);mask-image:linear-gradient(to top,#000 5%,transparent 90%);animation:floor 3.2s linear infinite;opacity:calc(.3 + var(--bass)*.7);z-index:-1}
+.floor{position:absolute;left:-60%;right:-60%;bottom:0;height:62%;transform:rotateX(80deg);transform-origin:50% 100%;background:repeating-linear-gradient(90deg,rgba(180,34,50,.5) 0 1px,transparent 1px 90px),repeating-linear-gradient(0deg,rgba(180,34,50,.5) 0 1px,transparent 1px 90px);-webkit-mask-image:linear-gradient(to top,#000 5%,transparent 90%);mask-image:linear-gradient(to top,#000 5%,transparent 90%);opacity:calc(.3 + var(--bass)*.7);z-index:-1}
 @keyframes floor{to{background-position:0 0,0 90px}}
-.beam{position:absolute;top:-30%;left:50%;width:70vw;height:150%;transform-origin:50% 0;background:linear-gradient(rgba(185,40,56,.5),rgba(168,28,44,.08) 60%,transparent 85%);clip-path:polygon(49% 0,51% 0,100% 100%,0 100%);filter:blur(18px);mix-blend-mode:screen;animation:sweep 10s ease-in-out infinite alternate;opacity:calc(.28 + var(--bass)*.6);pointer-events:none;z-index:-1}
+.beam{position:absolute;top:-30%;left:50%;width:70vw;height:150%;transform-origin:50% 0;background:radial-gradient(ellipse 22% 85% at 50% 0,rgba(185,40,56,.42),rgba(168,28,44,.1) 55%,transparent 80%);will-change:transform;animation:sweep 10s ease-in-out infinite alternate;opacity:calc(.28 + var(--bass)*.6);pointer-events:none;z-index:-1}
 .beam.b2{animation-delay:-5s;animation-duration:13s}
 @keyframes sweep{from{transform:translateX(-50%) rotate(-30deg)}to{transform:translateX(-50%) rotate(30deg)}}
 .ring{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.2s var(--ease)}
-.panel{all:unset;position:absolute;left:50%;top:44%;width:var(--pw);aspect-ratio:3/4;margin-left:calc(var(--pw) / -2);background:#000;cursor:pointer;transform:translate3d(var(--x,0),-50%,var(--z,0)) rotateY(var(--ry,0deg));transition:transform 1.2s var(--ease),filter 1.2s,opacity 1.2s;filter:brightness(var(--b,1)) saturate(var(--s,1));opacity:var(--o,1);-webkit-box-reflect:below 16px linear-gradient(transparent 60%,rgba(0,0,0,.28))}
+.panel{all:unset;position:absolute;left:50%;top:44%;width:var(--pw);aspect-ratio:3/4;margin-left:calc(var(--pw) / -2);background:#000;cursor:pointer;transform:translate3d(var(--x,0),-50%,var(--z,0)) rotateY(var(--ry,0deg));transition:transform 1.2s var(--ease),opacity 1.2s;opacity:var(--o,1);}
 .panel{border-radius:22px;overflow:hidden}.panel::after{border-radius:22px}
 .panel video{width:100%;height:100%;object-fit:cover;pointer-events:none}
-.panel::before{content:"";position:absolute;inset:0;z-index:1;background:#8e1426;mix-blend-mode:color;opacity:.6;transition:opacity 1.2s;pointer-events:none}
-.panel.on::before{opacity:.38}
-.panel.sound::before{opacity:.12}
+.panel::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(60,8,16,.55),rgba(20,3,7,.75));opacity:calc(.35 + (1 - var(--b,1))*1.4);transition:opacity 1.2s;pointer-events:none}
+.panel.on::before{opacity:.22}
+.panel.sound::before{opacity:0}
 .panel .pp{z-index:2}
 .panel::after{content:"";position:absolute;inset:0;border:1px solid rgba(240,220,220,.12);transition:box-shadow 1.2s,border-color 1.2s;pointer-events:none}
 .panel.on::after{border-color:rgba(190,46,62,.55);box-shadow:0 0 calc(50px + var(--bass)*60px) rgba(168,28,44,.45),inset 0 0 40px rgba(168,28,44,.15)}
@@ -340,9 +356,9 @@ footer{padding-bottom:calc(100px + var(--sab))}}
 </div>
 
 <header class="hero" id="top">
-  <video id="heroV" src="media/hero.mp4" poster="media/live-dante-1.jpg" muted loop playsinline preload="auto" autoplay></video>
+  <video id="heroV" src="media/hero-red.mp4" poster="media/hero-red.jpg" muted loop playsinline preload="auto" autoplay></video>
   <audio id="heroA" src="media/hero-audio.mp3" loop preload="none"></audio>
-  <div class="tint"></div><div class="spot"></div><div class="shade"></div>
+  <div class="spot"></div><div class="shade"></div>
   <div class="hero-top cap"><span data-t="djUa">DJ · Ukraine</span><span class="r">Melodic techno · Afro house · Indie dance</span></div>
   <div class="hero-in">
     <h1 class="name" id="hName"><span class="tilt"><span class="glass" role="img" aria-label="ANWAY"><canvas class="gfx" aria-hidden="true"></canvas><svg class="gedge" viewBox="0 0 2698 291" aria-hidden="true"><defs>
@@ -386,6 +402,7 @@ footer{padding-bottom:calc(100px + var(--sab))}}
   <div class="sym-pin">
     <svg class="sym-word" viewBox="0 0 2698 291" aria-hidden="true"><defs><linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b5351"/><stop offset=".5" stop-color="#2e2727"/><stop offset="1" stop-color="#1a1314"/></linearGradient></defs><use href="#logo" fill="url(#steel)"/></svg>
     <canvas id="symC" aria-hidden="true"></canvas>
+    <div class="bio wrap"><div class="bio-in"><div class="bio-top"><div class="lab cap"><i class="no">02</i><span data-t="bioLab">Про мене</span></div><p class="bio-l" data-t="bioLead">Я — DJ ANWAY, українська DJ-артистка з Чернівців.</p></div><div class="bio-bot"><p class="bio-t" data-t="bio">У своїх сетах поєдную Afro House, Melodic Techno та Indie Dance. Є резиденткою клубів DÁNTE, YOKI та BLACK LOTUS. Виступала в Чернівцях, Івано-Франківську та Житомирі, ділила сцену з провідними артистами української електронної музики, а також представляю свої мікси на KISS FM. Відкрита до букінгів і виступів в Україні.</p></div></div></div>
     <div class="sym-ui wrap">
       <button class="sym-btn cap" id="symBtn"><span class="eq"><i></i><i></i><i></i><i></i></span><span id="symTx" data-t="soundOn">Увімкнути звук</span></button>
       <span class="cap sym-t" id="symT"></span>
@@ -395,7 +412,7 @@ footer{padding-bottom:calc(100px + var(--sab))}}
 
 <section class="band live" id="live">
   <div class="wrap">
-    <div class="head" style="margin-bottom:10px"><div><div class="lab cap rv"><i class="no">02</i><span data-t="lLab">Відео з виступів</span></div><h2 class="wd rv">Live</h2></div></div>
+    <div class="head" style="margin-bottom:10px"><div><div class="lab cap rv"><i class="no">03</i><span data-t="lLab">Відео з виступів</span></div><h2 class="wd rv">Live</h2></div></div>
   </div>
   <div class="stage" id="stage" tabindex="0" aria-label="Live videos">
     <div class="floor"></div>
@@ -412,7 +429,7 @@ footer{padding-bottom:calc(100px + var(--sab))}}
 
 <section class="band" id="gallery" style="padding-top:0">
   <div class="wrap head">
-    <div><div class="lab cap rv"><i class="no">03</i><span>@anway.ofc</span></div><h2 class="wd rv" data-t="nGallery">Фото</h2></div>
+    <div><div class="lab cap rv"><i class="no">04</i><span>@anway.ofc</span></div><h2 class="wd rv" data-t="nGallery">Фото</h2></div>
     <div class="arrows"><button id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </div>
   <div class="rail" id="rail" tabindex="0"></div>
@@ -421,7 +438,7 @@ footer{padding-bottom:calc(100px + var(--sab))}}
 
 <section class="band book" id="booking">
   <div class="wrap">
-    <div class="lab cap rv"><i class="no">04</i><span data-t="bLab">Співпраця</span></div>
+    <div class="lab cap rv"><i class="no">05</i><span data-t="bLab">Співпраця</span></div>
     <h2 class="wd rv">Booking</h2>
     <p class="sub cap rv" data-t="bP">Клуби · Фестивалі · Приватні події · Радіо · Бренди</p>
     <a class="mail rv" href="mailto:tommkaaa@gmail.com?subject=Booking%20ANWAY">tommkaaa@gmail.com</a>
@@ -440,12 +457,12 @@ footer{padding-bottom:calc(100px + var(--sab))}}
 <div class="mbar cap" id="mbar"><a href="#music" data-t="listen">Слухати</a><a class="r" href="#booking">Booking</a></div>
 <div class="lb" id="lb" role="dialog" aria-label="Photo"><img alt=""><button class="cap" data-t="close">Закрити</button></div>
 
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
 <script>
 {
 const T={
- uk:{enterSound:"Увійти зі звуком",enterSilent:"Без звуку",nMusic:"Музика",nGallery:"Фото",resident:"Резидентка",listen:"Слухати",mLab:"Мікси та сети",allMixes:"Усі мікси на YouTube",djUa:"DJ · Ukraine",lLab:"Відео з виступів",bLab:"Співпраця",liveSub:"Чернівці · лайв-сет",bP:"Клуби · Фестивалі · Приватні події · Радіо · Бренди",write:"Написати",copy:"Скопіювати пошту",copied:"Скопійовано",soundOn:"Увімкнути звук",soundOff:"Вимкнути звук",close:"Закрити",play:"PLAY",view:"VIEW",ticks:["Dante Nightclub","Black Lotus","Yoki","KISS FM","Melodic techno","Afro house","Indie dance","Чернівці"]},
- en:{enterSound:"Enter with sound",enterSilent:"Enter without sound",nMusic:"Music",nGallery:"Photos",resident:"Resident",listen:"Listen",mLab:"Mixes & sets",allMixes:"All mixes on YouTube",djUa:"DJ · Ukraine",lLab:"Live videos",bLab:"Collaborations",liveSub:"Chernivtsi · Live set",bP:"Clubs · Festivals · Private events · Radio · Brands",write:"Write an email",copy:"Copy email",copied:"Copied",soundOn:"Sound on",soundOff:"Sound off",close:"Close",play:"PLAY",view:"VIEW",ticks:["Dante Nightclub","Black Lotus","Yoki","KISS FM","Melodic techno","Afro house","Indie dance","Chernivtsi"]}
+ uk:{enterSound:"Увійти зі звуком",enterSilent:"Без звуку",nMusic:"Музика",nGallery:"Фото",resident:"Резидентка",bioLab:"Про мене",bioLead:"Я — DJ ANWAY, українська DJ-артистка з Чернівців.",bio:"У своїх сетах поєдную Afro House, Melodic Techno та Indie Dance. Є резиденткою клубів DÁNTE, YOKI та BLACK LOTUS. Виступала в Чернівцях, Івано-Франківську та Житомирі, ділила сцену з провідними артистами української електронної музики, а також представляю свої мікси на KISS FM. Відкрита до букінгів і виступів в Україні.",listen:"Слухати",mLab:"Мікси та сети",allMixes:"Усі мікси на YouTube",djUa:"DJ · Ukraine",lLab:"Відео з виступів",bLab:"Співпраця",liveSub:"Чернівці · лайв-сет",bP:"Клуби · Фестивалі · Приватні події · Радіо · Бренди",write:"Написати",copy:"Скопіювати пошту",copied:"Скопійовано",soundOn:"Увімкнути звук",soundOff:"Вимкнути звук",close:"Закрити",play:"PLAY",view:"VIEW",ticks:["Dante Nightclub","Black Lotus","Yoki","KISS FM","Melodic techno","Afro house","Indie dance","Чернівці"]},
+ en:{enterSound:"Enter with sound",enterSilent:"Enter without sound",nMusic:"Music",nGallery:"Photos",resident:"Resident",bioLab:"About",bioLead:"I'm DJ ANWAY, a Ukrainian DJ from Chernivtsi.",bio:"My sets blend Afro House, Melodic Techno and Indie Dance. Resident at DÁNTE, YOKI and BLACK LOTUS. I've played in Chernivtsi, Ivano-Frankivsk and Zhytomyr, shared the stage with leading artists of Ukrainian electronic music, and present my mixes on KISS FM. Open for bookings and shows across Ukraine.",listen:"Listen",mLab:"Mixes & sets",allMixes:"All mixes on YouTube",djUa:"DJ · Ukraine",lLab:"Live videos",bLab:"Collaborations",liveSub:"Chernivtsi · Live set",bP:"Clubs · Festivals · Private events · Radio · Brands",write:"Write an email",copy:"Copy email",copied:"Copied",soundOn:"Sound on",soundOff:"Sound off",close:"Close",play:"PLAY",view:"VIEW",ticks:["Dante Nightclub","Black Lotus","Yoki","KISS FM","Melodic techno","Afro house","Indie dance","Chernivtsi"]}
 };
 const mixes=[
  ["9fTunLOVftE","KISS.CLUB.MIX","Melodic techno","img/stage-dante.jpg"],
@@ -479,14 +496,15 @@ const hv=$('#heroV'),ha=$('#heroA'),snd=$('#snd');
 let useTrack=true;ha.addEventListener('error',()=>{useTrack=false});
 let soundOn=false;
 let actx=null,an=null,fd=null,bassS=0,lastBq=-1;
+const bassEls=[...document.querySelectorAll('.name,.wp,.sym-pin,.stage')];{const io=new IntersectionObserver(es=>es.forEach(e=>{e.target._on=e.isIntersecting;if(!e.isIntersecting)e.target.style.setProperty('--bass',0)}));bassEls.forEach(el=>io.observe(el))}
 const meter=()=>{let v=0;if(an&&soundOn&&!ha.paused){an.getByteFrequencyData(fd);for(let i=1;i<7;i++)v+=fd[i];v=Math.max(0,(v/6/255-.45)/.55)}
-  bassS+=(v-bassS)*(v>bassS?.5:.12);window.anwayBass=bassS;window.anwaySpec=(an&&soundOn&&!ha.paused)?fd:null;const bq=Math.round(bassS*50)/50;if(bq!==lastBq){lastBq=bq;document.documentElement.style.setProperty('--bass',bq)}requestAnimationFrame(meter)};
+  bassS+=(v-bassS)*(v>bassS?.5:.12);window.anwayBass=bassS;window.anwaySpec=(an&&soundOn&&!ha.paused)?fd:null;const bq=Math.round(bassS*20)/20;if(bq!==lastBq){lastBq=bq;for(const el of bassEls)if(el.isConnected&&el._on)el.style.setProperty('--bass',bq)}requestAnimationFrame(meter)};
 const initA=()=>{if(actx||!window.AudioContext)return;try{actx=new AudioContext();const src=actx.createMediaElementSource(ha);an=actx.createAnalyser();an.fftSize=256;fd=new Uint8Array(an.frequencyBinCount);src.connect(an);an.connect(actx.destination)}catch(e){}};
 requestAnimationFrame(meter);
 /* lasers: thin beams with a hot core and soft glow, fanning from emitters; spread and brightness follow the bass */
 {const cv=$('#lz'),cx=cv.getContext('2d');let W=0,H=0,dpr=1,t0=performance.now(),flash=0,lastB=0;
  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const fit=()=>{dpr=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};
+ const fit=()=>{dpr=1;W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};let lastF=0,blank=false;
  fit();addEventListener('resize',fit);
  const em=[{x:-.01,y:.18,b:2,base:1.15,ph:0},{x:-.01,y:.82,b:2,base:1.95,ph:1.7},{x:1.01,y:.18,b:2,base:-1.15,ph:3.1},{x:1.01,y:.82,b:2,base:-1.95,ph:4.4}];
  const beam=(x0,y0,a,len,al)=>{const x1=x0+Math.sin(a)*len,y1=y0+Math.cos(a)*len;
@@ -495,10 +513,10 @@ requestAnimationFrame(meter);
    cx.lineWidth=2.4;cx.globalAlpha=.22;cx.stroke();
    const c=cx.createLinearGradient(x0,y0,x1,y1);c.addColorStop(0,`rgba(235,190,195,${al})`);c.addColorStop(.4,`rgba(200,70,84,${al*.6})`);c.addColorStop(1,'rgba(180,34,50,0)');
    cx.strokeStyle=c;cx.lineWidth=.7;cx.globalAlpha=.55;cx.stroke()};
- const draw=now=>{const t=(now-t0)/1000,b=bassS;cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';
+ const draw=now=>{if(!rm)requestAnimationFrame(draw);if(cv.offsetParent===null&&getComputedStyle(cv).display==='none')return;if(now-lastF<32||document.hidden)return;lastF=now;const t=(now-t0)/1000,b=bassS;
    if(b-lastB>.28&&b>.7)flash=1;lastB=b;flash*=.88;
    const idle=soundOn?0:.18*(.6+.4*Math.sin(t*.7));
-   const fade=Math.max(0,Math.min(1,(scrollY-innerHeight*.55)/(innerHeight*.45)));const I=fade*Math.min(.6,.12+idle*.5+b*.4+flash*.15);if(I<=.005){cx.globalCompositeOperation='source-over';if(!rm)requestAnimationFrame(draw);return}
+   const fade=Math.max(0,Math.min(1,(scrollY-innerHeight*.55)/(innerHeight*.45)));const I=fade*Math.min(.6,.12+idle*.5+b*.4+flash*.15);if(I<=.005){if(!blank){cx.clearRect(0,0,W,H);blank=true}return}blank=false;cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';
    const len=Math.min(W*.42,560);
    em.forEach((e,k)=>{const x0=e.x*W,y0=e.y*H,n=e.b;
      const spread=(.07+b*.12)*(W<700?.8:1);
@@ -507,7 +525,7 @@ requestAnimationFrame(meter);
        beam(x0,y0,a,len,I*(.55+.45*Math.cos(f*Math.PI)))}
      const r=cx.createRadialGradient(x0,y0,0,x0,y0,40+b*50);r.addColorStop(0,`rgba(195,60,74,${.3*I})`);r.addColorStop(1,'rgba(168,28,44,0)');
      cx.globalAlpha=1;cx.fillStyle=r;cx.fillRect(x0-160,y0-160,320,320)});
-   cx.globalCompositeOperation='source-over';if(!rm)requestAnimationFrame(draw)};
+   cx.globalCompositeOperation='source-over'};
  requestAnimationFrame(draw);}
 const sound=on=>{soundOn=on;snd.classList.toggle('on',on);if(on&&useTrack){initA();if(actx)actx.resume()}
   if(useTrack){hv.muted=true;if(on){ha.volume=0;ha.play().then(()=>{let v=0;const f=setInterval(()=>{v=Math.min(1,v+.05);ha.volume=v;if(v>=1)clearInterval(f)},60)}).catch(()=>{useTrack=false;sound(on)})}else ha.pause()}
@@ -555,9 +573,10 @@ const quiet=()=>{if(soundOn)sound(false)};
  if(matchMedia('(hover:hover)').matches){gl.addEventListener('pointerenter',()=>hovT=1);gl.addEventListener('pointerleave',()=>hovT=0)}
  else gl.addEventListener('touchstart',()=>{hovT=1;clearTimeout(gl._t);gl._t=setTimeout(()=>hovT=0,2600)},{passive:true});
  const grad=()=>{const g=cx.createLinearGradient(0,H,0,0);g.addColorStop(0,'rgba(90,15,25,.0)');g.addColorStop(.25,'rgba(168,28,44,.85)');g.addColorStop(.7,'rgba(226,90,104,.9)');g.addColorStop(1,'rgba(255,236,232,.95)');return g};
- const frame=now=>{requestAnimationFrame(frame);if(document.hidden||scrollY>innerHeight)return;
+ let idleDone=false;const frame=now=>{requestAnimationFrame(frame);if(document.hidden||scrollY>innerHeight)return;
+   const e=Math.min(1,(now-t0)/DUR);if(e>=1&&flash<=0&&hov<.01&&!hovT){if(!idleDone){cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);gl.style.setProperty('--p','100%');idleDone=true}return}idleDone=false;
    cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);const bw=W/NB,spec=window.anwaySpec,b=window.anwayBass||0;
-   const e=Math.min(1,(now-t0)/DUR),ph=e<1?(e<.5?4*e*e*e:1-Math.pow(-2*e+2,3)/2):1;gl.style.setProperty('--p',Math.min(100,ph*103).toFixed(2)+'%');
+   const ph=e<1?(e<.5?4*e*e*e:1-Math.pow(-2*e+2,3)/2):1;if(e<1)gl.style.setProperty('--p',Math.min(100,ph*103).toFixed(2)+'%');
    const kick=Math.pow(1-((now-t0)%BEAT)/BEAT,3);
    if(e<1){for(let k=0;k<NB;k++){const x=k*bw,d=(x/W)-ph;if(d>0.015)continue;
        const near=Math.max(0,1+d*5),h=near*(.25+.75*Math.abs(Math.sin(now*.02+seed[k]))*(.55+kick*.45))+(1-near);
@@ -575,7 +594,7 @@ const quiet=()=>{if(soundOn)sound(false)};
  new MutationObserver(()=>{if(!document.body.classList.contains('lock'))go()}).observe(document.body,{attributes:true,attributeFilter:['class']});
  if(!document.body.classList.contains('lock'))go();
  if(matchMedia('(pointer:fine)').matches){let tx=0,ty=0,mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
-   const f=()=>{tx+=(mx-tx)*.06;ty+=(my-ty)*.06;if(scrollY<innerHeight){tl.style.setProperty('--ry',(tx*7).toFixed(2)+'deg');tl.style.setProperty('--rx',(-ty*5).toFixed(2)+'deg')}requestAnimationFrame(f)};f()}}
+   const f=()=>{tx+=(mx-tx)*.06;ty+=(my-ty)*.06;if(scrollY<innerHeight&&(Math.abs(mx-tx)>.001||Math.abs(my-ty)>.001)){tl.style.setProperty('--ry',(tx*7).toFixed(2)+'deg');tl.style.setProperty('--rx',(-ty*5).toFixed(2)+'deg')}requestAnimationFrame(f)};f()}}
 
 /* symbiosis: sound toggle + timecode */
 {const sy=$('#sym'),tx=$('#symTx'),tm=$('#symT');const f=x=>String(x/60|0).padStart(2,'0')+':'+String((x|0)%60).padStart(2,'0');
@@ -605,7 +624,10 @@ $$('#mmenu a').forEach(a=>a.addEventListener('click',()=>document.body.classList
 /* live — 3D stage */
 const lv=[
  {src:"media/live-dante-2.mp4",poster:"media/live-dante-2.jpg",t:"Dante Nightclub",s:"liveSub"},
+ {src:"media/live-anway-red.mp4",poster:"media/live-anway-red.jpg",t:"",s:""},
+ {src:"media/live-dante-crowd.mp4",poster:"media/live-dante-crowd.jpg",t:"Dante Nightclub",s:"liveSub"},
  {src:"media/favourite-id.mp4",poster:"media/favourite-id.jpg",t:"",s:""},
+ {src:"media/live-crowd-blue.mp4",poster:"media/live-crowd-blue.jpg",t:"",s:""},
  {src:"media/live-dante-1.mp4",poster:"media/live-dante-1.jpg",t:"Dante Nightclub",s:"liveSub"},
  {src:"media/live-dante-3.mp4",poster:"media/live-dante-3.jpg",t:"Dante Nightclub",s:"liveSub"}
 ];
@@ -617,7 +639,7 @@ const layout=()=>{const pw=panels[0].offsetWidth,mob=innerWidth<700;
   panels.forEach((p,k)=>{const d=k-act,ad=Math.abs(d),v=p.querySelector('video');
     p.style.setProperty('--x',(d*pw*(mob?.62:.82))+'px');p.style.setProperty('--z',(-ad*(mob?180:300))+'px');
     p.style.setProperty('--ry',(d===0?0:-Math.sign(d)*(mob?42:36))+'deg');p.style.setProperty('--b',d===0?1:.42);p.style.setProperty('--s',d===0?1:.5);
-    p.style.setProperty('--o',ad>2?0:1);p.style.zIndex=10-ad;p.classList.toggle('on',d===0);
+    p.style.setProperty('--o',ad>2?0:1);p.style.visibility=ad>2?'hidden':'';p.style.zIndex=10-ad;p.classList.toggle('on',d===0);
     if(d===0&&inView){v.play().catch(()=>{})}else{if(d!==0){v.muted=true;p.classList.remove('sound')}v.pause()}});
   const it=lv[act];$('#stT').textContent=it.t;$('#stS').textContent=it.s?T[lang][it.s]:'';$('#stN').textContent=String(act+1).padStart(2,'0')};
 const go=i=>{act=(i+lv.length)%lv.length;layout()};
@@ -677,7 +699,7 @@ addEventListener('load',()=>{if(window.Lenis&&!matchMedia('(prefers-reduced-moti
 window.__stageReady=1;setLang(lang);show(0,false);rp();layout();
 }
 </script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <script type="module">
 /* Hero: particles fly in and settle into the exact logo, then it turns into a solid 3D wordmark
    (bone face, burgundy metal bevel). A fine dust layer stays on the face and shimmers with the bass.
@@ -698,7 +720,7 @@ try{
   const Ls=blur(Lr,1),Ld=blur(Lr,4);
   let bg=0,bn=0;for(let x=0;x<GW;x++){bg+=Ls[x]+Ls[(GH-1)*GW+x];bn+=2}for(let y=0;y<GH;y++){bg+=Ls[y*GW]+Ls[y*GW+GW-1];bn+=2}bg/=bn;
   let mxL=0;Ls.forEach(v=>mxL=Math.max(mxL,v));
-  const pos=[],rnd=[],col=[],U0=1000/GW,N=mob?55000:130000;
+  const pos=[],rnd=[],col=[],U0=1000/GW,N=mob?38000:85000;
   const cDark=new THREE.Color(0x5a0f19),cMid=new THREE.Color(0xc0485a),cHi=new THREE.Color(0xf4ece8),tmp=new THREE.Color();
   for(let pass=0;pass<8&&pos.length/3<N;pass++)for(let y=1;y<GH-1;y++)for(let x=1;x<GW-1;x++){if(pos.length/3>=N)break;
     const i=y*GW+x,l=Ls[i],v=(l-bg-.03)/(mxL-bg);
@@ -724,14 +746,14 @@ try{
       vC=color;vA=ki*(1.-ko)*(.8+aR.y*.4)*uK;}`,
     fragmentShader:`varying vec3 vC;varying float vA;void main(){float r=length(gl_PointCoord-.5);if(r>.5)discard;
       gl_FragColor=vec4(vC*smoothstep(.5,0.,r)*vA,1.);}`}));
-  const r=new THREE.WebGLRenderer({canvas:cv,antialias:false,alpha:true,powerPreference:'high-performance'});r.setPixelRatio(Math.min(devicePixelRatio||1,mob?1.5:1.75));
+  const r=new THREE.WebGLRenderer({canvas:cv,antialias:false,alpha:true,powerPreference:'high-performance'});r.setPixelRatio(Math.min(devicePixelRatio||1,mob?1.25:1.5));
   const scn=new THREE.Scene();scn.add(pts);
   const H0=GH*U0,cam=new THREE.PerspectiveCamera(28,1,10,30000),T=Math.tan(THREE.MathUtils.degToRad(14));
   const fit=()=>{const W=cv.clientWidth,H=cv.clientHeight;if(!W)return;r.setSize(W,H,false);cam.aspect=W/H;
     U.uD.value=Math.max((H0*.98)/(2*T),(1000*1.2/cam.aspect)/(2*T));cam.position.set(0,-30,U.uD.value);cam.updateProjectionMatrix();
     U.uPx.value=(H/H0)*U0*(mob?.6:.85)*r.getPixelRatio()};
   new ResizeObserver(fit).observe(cv);fit();
-  let vis=false,last=performance.now(),mx=0,tx=0;new IntersectionObserver(es=>{vis=es[0].isIntersecting},{rootMargin:'100px'}).observe(sec);
+  let vis=false,last=performance.now(),mx=0,tx=0,lastBo=-1;new IntersectionObserver(es=>{vis=es[0].isIntersecting},{rootMargin:'100px'}).observe(sec);
   if(fine)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5},{passive:true});
   const big=document.querySelector('.sym-word');
   const loop=now=>{requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(!vis||document.hidden)return;
@@ -740,7 +762,7 @@ try{
     U.uIn.value=damp(U.uIn.value,Math.min(1,Math.max(0,(1-b0.top/innerHeight)*1.2)),2.2,dt);
     U.uOut.value=damp(U.uOut.value,Math.min(1,Math.max(0,(p-.6)/.4)),2.2,dt);
     tx=damp(tx,(p-.45)*.32+U.uOut.value*.35+(fine?mx*.1:0),1.6,dt);pts.rotation.y=tx+(rm?0:Math.sin(t*.32)*.05);pts.rotation.x=-.03+(rm?0:Math.sin(t*.26)*.035)-U.uOut.value*.12;pts.position.y=rm?0:Math.sin(t*.5)*10;pts.position.z=U.uOut.value*160;
-    if(big)big.style.transform=`translate3d(${(.5-p)*24}%,0,0)`;
+    const bo=Math.max(0,Math.min(1,U.uIn.value*1.4-.25,(.72-p)/.18));if(Math.abs(bo-lastBo)>.01){lastBo=bo;sec.style.setProperty('--bo',bo.toFixed(3))}
     r.render(scn,cam)};
   requestAnimationFrame(loop);
 }catch(e){console.warn('portrait off',e)}
