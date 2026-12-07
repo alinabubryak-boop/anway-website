@@ -121,10 +121,11 @@ body.menu .mmenu{clip-path:inset(0 0 0 0);visibility:visible}
 .name::before{content:"";position:absolute;inset:-60% -10% -20%;background:radial-gradient(50% 50% at 50% 60%,rgba(168,28,44,.45),transparent 70%);opacity:calc(.35 + var(--bass)*.65);pointer-events:none;will-change:opacity}
 .name{perspective:1400px}
 .name .tilt{display:block;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;will-change:transform}
-.hlogo{display:block;width:100%;height:auto;overflow:visible;margin:-1.1% 0 -1.1%;filter:drop-shadow(0 18px 40px rgba(0,0,0,.55))}
-.hlogo .lt{transform:translateY(115%);transform-box:view-box;transition:transform 1.5s var(--ease);transition-delay:calc(.12s + var(--i)*.09s)}
-.hlogo .shn{opacity:.35}
-.hero.go .hlogo .lt{transform:none}
+.hlogo{display:block;width:100%;height:auto;overflow:visible;margin:-1.1% 0 -1.1%;filter:drop-shadow(0 0 18px rgba(236,230,226,.12))}
+.hlogo .lt{fill:rgba(236,230,226,0);stroke:#efe9e5;stroke-width:1.6px;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s cubic-bezier(.65,0,.35,1),fill 1.6s ease;transition-delay:calc(.1s + var(--i)*.14s),calc(1.6s + var(--i)*.1s)}
+.hlogo .shn path{stroke-width:2.4px;vector-effect:non-scaling-stroke}
+.hero.go .hlogo .lt{stroke-dashoffset:0;fill:rgba(236,230,226,.05)}
+@media(max-width:760px){.hlogo .lt{stroke-width:1.2px}}
 
 .hero-row{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:clamp(22px,3vw,36px);border-top:1px solid var(--line);padding-top:22px}
 .res{display:flex;gap:10px 28px;flex-wrap:wrap;color:#cfc4c0}
@@ -339,7 +340,7 @@ footer{padding-bottom:calc(100px + var(--sab))}}
           <animateTransform id="sh1" attributeName="gradientTransform" type="translate" from="-700 0" to="3400 0" dur="2.2s" begin="indefinite" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .2 1"/></linearGradient>
         <clipPath id="hclip"><rect x="-20" y="-30" width="2738" height="351"/></clipPath>
       </defs>
-      <g clip-path="url(#hclip)"><g class="lts" fill="url(#chrome)"><path class="lt" style="--i:0" d="M180 0L0 291H136L162 246H350L376 291H512L332 0ZM256 78L205 174H309Z"/><path class="lt" style="--i:1" d="M537 0V291H664V132L923 291H1050V0H922V158L664 0Z"/><path class="lt" style="--i:2" d="M1076 0L1239 291H1386L1470 134L1553 291H1702L1866 0H1724L1627 180L1534 0H1408L1312 180L1218 0Z"/><path class="lt" style="--i:3" d="M1963 0L1783 291H1919L1945 246H2133L2159 291H2295L2115 0ZM2039 78L1988 174H2092Z"/><path class="lt" style="--i:4" d="M2187 0L2378 186V291H2506V185L2698 0H2539L2442 96L2346 0Z"/></g><g class="shn" fill="url(#sheen)"><path d="M180 0L0 291H136L162 246H350L376 291H512L332 0ZM256 78L205 174H309Z"/><path d="M537 0V291H664V132L923 291H1050V0H922V158L664 0Z"/><path d="M1076 0L1239 291H1386L1470 134L1553 291H1702L1866 0H1724L1627 180L1534 0H1408L1312 180L1218 0Z"/><path d="M1963 0L1783 291H1919L1945 246H2133L2159 291H2295L2115 0ZM2039 78L1988 174H2092Z"/><path d="M2187 0L2378 186V291H2506V185L2698 0H2539L2442 96L2346 0Z"/></g></g>
+      <g clip-path="url(#hclip)"><g class="lts"><path class="lt" pathLength="1" style="--i:0" d="M180 0L0 291H136L162 246H350L376 291H512L332 0ZM256 78L205 174H309Z"/><path class="lt" pathLength="1" style="--i:1" d="M537 0V291H664V132L923 291H1050V0H922V158L664 0Z"/><path class="lt" pathLength="1" style="--i:2" d="M1076 0L1239 291H1386L1470 134L1553 291H1702L1866 0H1724L1627 180L1534 0H1408L1312 180L1218 0Z"/><path class="lt" pathLength="1" style="--i:3" d="M1963 0L1783 291H1919L1945 246H2133L2159 291H2295L2115 0ZM2039 78L1988 174H2092Z"/><path class="lt" pathLength="1" style="--i:4" d="M2187 0L2378 186V291H2506V185L2698 0H2539L2442 96L2346 0Z"/></g><g class="shn" fill="none" stroke="url(#sheen)"><path d="M180 0L0 291H136L162 246H350L376 291H512L332 0ZM256 78L205 174H309Z"/><path d="M537 0V291H664V132L923 291H1050V0H922V158L664 0Z"/><path d="M1076 0L1239 291H1386L1470 134L1553 291H1702L1866 0H1724L1627 180L1534 0H1408L1312 180L1218 0Z"/><path d="M1963 0L1783 291H1919L1945 246H2133L2159 291H2295L2115 0ZM2039 78L1988 174H2092Z"/><path d="M2187 0L2378 186V291H2506V185L2698 0H2539L2442 96L2346 0Z"/></g></g>
     </svg></span></h1>
     <div class="hero-row">
       <div class="res cap"><span data-t="resident">Резидентка</span><b>Dante Nightclub</b><b>Black Lotus</b><b>Yoki</b></div>
@@ -538,7 +539,7 @@ const quiet=()=>{if(soundOn)sound(false)};
 
 /* hero logo: letters rise out of a mask one by one, then a light sheen runs across the chrome; slight 3D tilt on the mouse */
 {const hero=$('.hero'),sh=document.getElementById('sh1'),tl=$('#hName .tilt');let started=false;
- const go=()=>{if(started)return;started=true;hero.classList.add('go');setTimeout(()=>{try{sh.beginElement()}catch(e){}},1350);
+ const go=()=>{if(started)return;started=true;hero.classList.add('go');setTimeout(()=>{try{sh.beginElement()}catch(e){}},2600);
    setInterval(()=>{if(scrollY<innerHeight)try{sh.beginElement()}catch(e){}},9000)};
  new MutationObserver(()=>{if(!document.body.classList.contains('lock'))go()}).observe(document.body,{attributes:true,attributeFilter:['class']});
  if(!document.body.classList.contains('lock'))go();
