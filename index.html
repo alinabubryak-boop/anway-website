@@ -47,7 +47,7 @@ button{font:inherit;color:inherit}
 .lab .no{font-style:normal;color:var(--ink);order:-1;letter-spacing:.1em}
 h2{font-size:clamp(40px,7vw,112px);margin:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:54px;padding:0 30px;border:1px solid rgba(236,230,226,.35);border-radius:999px;background:none;cursor:pointer;transition:background .5s var(--ease),color .5s,border-color .5s;white-space:nowrap;font-family:Archivo,AnwayCyr,sans-serif;font-stretch:125%;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
-.btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(hover:hover){.btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}}
 .btn.glow{border-color:var(--red);box-shadow:0 0 30px rgba(168,28,44,.25),inset 0 0 20px rgba(168,28,44,.12)}
 .btn.glow:hover{background:var(--red);color:#fff}
 
@@ -259,6 +259,7 @@ body.menu .mmenu{clip-path:inset(0 0 0 0);visibility:visible}
 .lb button{all:unset;cursor:pointer;position:absolute;top:calc(18px + var(--sat));right:20px;padding:14px}
 
 /* booking */
+.btn.kit svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}.btn.kit small{color:var(--mute);letter-spacing:.08em}
 .book{position:relative;overflow:hidden;isolation:isolate;text-align:center;background:linear-gradient(180deg,var(--bg),var(--wine) 30%,#3f0a12)}
 .book .lab{color:rgba(240,220,220,.7)}.book .sub{color:rgba(240,220,220,.8)!important}.book .socials,.book .socials a{border-color:rgba(240,220,220,.16)!important}.book .socials small{color:rgba(240,220,220,.6)}
 .book::before{content:"";position:absolute;left:50%;top:50%;width:120vw;height:90vw;max-height:1100px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(180,34,50,.35),rgba(168,28,44,.08) 55%,transparent);z-index:-1;animation:breathe 7s ease-in-out infinite}
@@ -339,8 +340,8 @@ footer{padding-bottom:calc(100px + var(--sab))}}
 </div>
 
 <header class="hero" id="top">
-  <video id="heroV" src="media/live-dante-1.mp4" poster="media/live-dante-1.jpg" muted loop playsinline preload="auto" autoplay></video>
-  <audio id="heroA" src="media/hero-audio.mp3" loop preload="auto"></audio>
+  <video id="heroV" src="media/hero.mp4" poster="media/live-dante-1.jpg" muted loop playsinline preload="auto" autoplay></video>
+  <audio id="heroA" src="media/hero-audio.mp3" loop preload="none"></audio>
   <div class="tint"></div><div class="spot"></div><div class="shade"></div>
   <div class="hero-top cap"><span data-t="djUa">DJ · Ukraine</span><span class="r">Melodic techno · Afro house · Indie dance</span></div>
   <div class="hero-in">
@@ -424,7 +425,7 @@ footer{padding-bottom:calc(100px + var(--sab))}}
     <h2 class="wd rv">Booking</h2>
     <p class="sub cap rv" data-t="bP">Клуби · Фестивалі · Приватні події · Радіо · Бренди</p>
     <a class="mail rv" href="mailto:tommkaaa@gmail.com?subject=Booking%20ANWAY">tommkaaa@gmail.com</a>
-    <div class="mrow rv"><a class="btn glow" href="mailto:tommkaaa@gmail.com?subject=Booking%20ANWAY" data-t="write">Написати</a><button class="btn" id="copy" data-t="copy">Скопіювати пошту</button></div>
+    <div class="mrow rv"><a class="btn glow" href="mailto:tommkaaa@gmail.com?subject=Booking%20ANWAY" data-t="write">Написати</a><button class="btn" id="copy" data-t="copy">Скопіювати пошту</button><a class="btn kit" href="press/ANWAY-press-kit.zip" download><span>Press kit</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></div>
     <div class="socials rv">
       <a href="https://www.instagram.com/anway.ofc/" target="_blank" rel="noopener"><span><b>Instagram</b><small>@anway.ofc</small></span><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
       <a href="https://www.youtube.com/@anwayofc" target="_blank" rel="noopener"><span><b>YouTube</b><small>@anwayofc</small></span><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
@@ -609,7 +610,7 @@ const lv=[
  {src:"media/live-dante-3.mp4",poster:"media/live-dante-3.jpg",t:"Dante Nightclub",s:"liveSub"}
 ];
 const ring=$('#ring'),stage=$('#stage');let act=1,inView=false;
-ring.innerHTML=lv.map((v,i)=>`<button class="panel" data-i="${i}" data-cur="play" aria-label="${v.t}"><video src="${v.src}" poster="${v.poster}" muted loop playsinline preload="${i<2?'auto':'metadata'}"></video><span class="pp"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zM16 8.5a5 5 0 010 7M19 5.5a9 9 0 010 13"/></svg></span></button>`).join('');
+ring.innerHTML=lv.map((v,i)=>`<button class="panel" data-i="${i}" data-cur="play" aria-label="${v.t}"><video src="${v.src}" poster="${v.poster}" muted loop playsinline preload="none"></video><span class="pp"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zM16 8.5a5 5 0 010 7M19 5.5a9 9 0 010 13"/></svg></span></button>`).join('');
 const panels=$$('.panel');$('#stC').textContent=String(lv.length).padStart(2,'0');
 const pauseClips=()=>panels.forEach(p=>{const v=p.querySelector('video');v.muted=true;p.classList.remove('sound');if(!p.classList.contains('on')||!inView)v.pause()});
 const layout=()=>{const pw=panels[0].offsetWidth,mob=innerWidth<700;
