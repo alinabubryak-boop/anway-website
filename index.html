@@ -26,7 +26,7 @@ PICTURE: her Dante set playing full-bleed with sound, red-graded, the traced ori
 COLOUR and TYPE: black #050404, bone #ece6e2, red only as light #ff1a2d; the logo itself (SVG), Archivo expanded heavy to match it, Inter Tight for text.
 LAYOUT: hero → what she plays → how she plays → photos → Booking + where to find her.
 */
-:root{--bg:#0a0405;--bg2:#14070a;--wine:#5a0f19;--wined:#24060b;--bass:0;--ink:#ece6e2;--mute:#8d8380;--red:#a81c2c;--line:rgba(236,230,226,.11);--ease:cubic-bezier(.16,1,.3,1);--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom);color-scheme:dark}
+:root{--bg:#0a0405;--bg2:#14070a;--wine:#5a0f19;--wined:#24060b;--bass:0;--ink:#ece6e2;--mute:#aca29e;--red:#a81c2c;--line:rgba(236,230,226,.11);--ease:cubic-bezier(.16,1,.3,1);--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
@@ -123,7 +123,7 @@ body.menu .mmenu{clip-path:inset(0 0 0 0);visibility:visible}
 .name .tilt{display:block;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;will-change:transform}
 .hlogo{display:block;width:100%;height:auto;overflow:visible;margin:-1.1% 0 -1.1%;filter:drop-shadow(0 18px 40px rgba(0,0,0,.55))}
 .hlogo .lt{transform:translateY(115%);transform-box:view-box;transition:transform 1.5s var(--ease);transition-delay:calc(.12s + var(--i)*.09s)}
-.hlogo .shn{mix-blend-mode:soft-light;opacity:.9}
+.hlogo .shn{opacity:.35}
 .hero.go .hlogo .lt{transform:none}
 
 .hero-row{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:clamp(22px,3vw,36px);border-top:1px solid var(--line);padding-top:22px}
@@ -334,7 +334,7 @@ footer{padding-bottom:calc(100px + var(--sab))}}
   <div class="hero-in">
     <h1 class="name" id="hName"><span class="tilt"><svg class="hlogo" viewBox="0 -30 2698 351" role="img" aria-label="ANWAY">
       <defs>
-        <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="291" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fbf7f5"/><stop offset=".46" stop-color="#e3dcd8"/><stop offset=".54" stop-color="#bdb3af"/><stop offset="1" stop-color="#8e8481"/></linearGradient>
+        <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="291" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f7f2ef"/><stop offset="1" stop-color="#e4ddd9"/></linearGradient>
         <linearGradient id="sheen" x1="0" y1="0" x2="420" y2="-140" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
           <animateTransform id="sh1" attributeName="gradientTransform" type="translate" from="-700 0" to="3400 0" dur="2.2s" begin="indefinite" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .2 1"/></linearGradient>
         <clipPath id="hclip"><rect x="-20" y="-30" width="2738" height="351"/></clipPath>
