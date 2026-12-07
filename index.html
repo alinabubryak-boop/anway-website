@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ANWAY — Official</title>
+<meta name="description" content="ANWAY — electronic music artist from Ukraine. Melodic techno, afro house, indie dance. Live sets, mixes, booking.">
+<meta property="og:title" content="ANWAY — Official">
+<meta property="og:description" content="Melodic techno · Afro house · Indie dance. Booking & collaborations.">
+<meta property="og:image" content="img/portrait.jpg">
+<meta name="theme-color" content="#070606">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23070606'/%3E%3Cpath d='M14 50 32 12l18 38h-9l-9-20-9 20z' fill='%23e3061c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: after-hours, cold and expensive; few words, lots of black, one red light.
+IDEA: the club's LED wall at 3 a.m. — her name on the screen behind the decks, a tour poster you'd peel off a wall.
+PICTURE: her own Dante set looping behind a giant stretched wordmark, red-graded; the studio portrait as the cover.
+COLOUR and TYPE: black #070606, blood red #e3061c, bone #efe9e6; Archivo expanded 800 for the name, Inter Tight for the rest.
+LAYOUT: full-bleed sections, wide wordmark, poster-like grids, everything ends on a single booking line.
+*/
+:root{--bg:#070606;--bg2:#0e0b0b;--ink:#efe9e6;--mute:#9c918d;--red:#e3061c;--deep:#4a0108;--line:rgba(239,233,230,.12);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+.wide{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;letter-spacing:-.01em;line-height:.9;text-transform:uppercase}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(72px,10vw,150px) 0}
+h2{font-size:clamp(34px,5.2vw,72px);margin:0 0 .5em}
+.lab{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.lab::before{content:"";width:28px;height:1px;background:var(--red)}
+.btn{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 26px;border:1px solid var(--ink);font-weight:500;font-size:15px;transition:background .3s,color .3s,border-color .3s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.red:hover{background:#fff;border-color:#fff;color:var(--bg)}
+.btn svg{width:16px;height:16px}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px max(5vw,18px);transition:background .4s,padding .4s}
+nav.on{background:rgba(7,6,6,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-block:12px;border-bottom:1px solid var(--line)}
+.logo{font-size:22px}
+nav ul{display:flex;gap:34px;list-style:none;margin:0;padding:0;font-size:14px}
+nav ul a{color:var(--mute);transition:color .2s}nav ul a:hover{color:var(--ink)}
+nav .btn{height:42px;padding:0 18px;font-size:14px}
+@media(max-width:820px){nav ul{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;isolation:isolate}
+.hero video,.hero .tint{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero video{z-index:-3;filter:grayscale(1) contrast(1.25) brightness(.75)}
+.hero .tint{z-index:-2;background:linear-gradient(180deg,rgba(7,6,6,.55),rgba(7,6,6,.1) 35%,rgba(7,6,6,.2) 60%,var(--bg)),#a00010;mix-blend-mode:multiply}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px);pointer-events:none}
+.hero-in{padding:0 max(5vw,18px) clamp(28px,5vw,56px);display:flex;flex-direction:column}
+.name{margin-bottom:22px!important;font-size:clamp(64px,18.6vw,300px);margin:0 0 0 -.04em;color:var(--ink);text-shadow:0 0 60px rgba(227,6,28,.35);animation:flick 7s infinite}
+@keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.55}94%{opacity:1}96%{opacity:.75}}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;font-size:clamp(15px,1.4vw,18px);color:#d9cfcb}
+.hero-meta b{font-weight:500;color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red);animation:pulse 1.875s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.hero-row{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+
+.ticker{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;background:var(--bg)}
+.ticker div{display:inline-flex;gap:48px;padding:20px 0;animation:tick 40s linear infinite;font-size:clamp(15px,1.6vw,20px)}
+.ticker span{display:inline-flex;align-items:center;gap:48px}
+.ticker span::after{content:"";width:6px;height:6px;background:var(--red);transform:rotate(45deg)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,7vw,110px);align-items:center}
+.cover{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--bg2)}
+.cover img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.cover:hover img{transform:scale(1.04)}
+.cover figcaption{position:absolute;left:18px;bottom:16px;font-size:13px;color:#d9cfcb}
+.quote{font-size:clamp(32px,4.4vw,76px);font-stretch:112%;margin:0 0 36px}
+.quote em{font-style:normal;color:var(--red)}
+.about p{font-size:clamp(17px,1.4vw,19px);color:#cfc6c2;max-width:58ch;margin:0 0 18px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:40px}
+.facts div{padding:22px 18px 0 0}
+.facts b{display:block;font-family:Archivo;font-stretch:110%;font-weight:700;font-size:clamp(17px,1.6vw,22px);line-height:1.2}
+.facts small{color:var(--mute);font-size:13px}
+@media(max-width:860px){.about{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.facts div{padding:16px 0;border-bottom:1px solid var(--line)}}
+
+/* music */
+.music{background:var(--bg2);border-block:1px solid var(--line)}
+.mhead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.mhead h2{margin:0}
+.player{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:2px;background:var(--line);border:1px solid var(--line)}
+.screen{position:relative;aspect-ratio:16/9;background:#000;cursor:pointer;overflow:hidden}
+.screen img{width:100%;height:100%;object-fit:cover;filter:saturate(.6) contrast(1.1);transition:transform 1s,filter .6s}
+.screen:hover img{transform:scale(1.03);filter:saturate(1)}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(0deg,rgba(7,6,6,.85),transparent 55%)}
+.play i{width:84px;height:84px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(227,6,28,.6);animation:ring 2.4s infinite}
+.play i svg{width:26px;margin-left:5px;fill:#fff}
+@keyframes ring{70%{box-shadow:0 0 0 22px rgba(227,6,28,0)}100%{box-shadow:0 0 0 0 rgba(227,6,28,0)}}
+.now{position:absolute;left:24px;right:24px;bottom:20px;pointer-events:none}
+.now small{color:var(--red);font-size:13px;font-weight:600}
+.now div{font-size:clamp(18px,2vw,26px);font-weight:600;line-height:1.2}
+.list{background:var(--bg);display:flex;flex-direction:column;max-height:100%;overflow:auto}
+.list button{all:unset;cursor:pointer;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);transition:background .2s}
+.list button:hover,.list button.on{background:#170c0d}
+.list button.on .n{color:var(--red)}
+.list .n{font-family:Archivo;font-weight:700;color:var(--mute);font-size:14px}
+.list .t{font-size:15px;line-height:1.3}
+.list .g{font-size:12px;color:var(--mute);white-space:nowrap}
+.sc{margin-top:28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;border:1px solid var(--line);padding:22px;background:var(--bg)}
+.sc h3{margin:0;font-size:22px}
+.sc p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.sc iframe{width:100%;height:120px;border:0}
+@media(max-width:900px){.player{grid-template-columns:1fr}.list{max-height:420px}.sc{grid-template-columns:1fr}}
+
+/* live */
+.live-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto auto;gap:14px}
+.clip{position:relative;overflow:hidden;background:#000;cursor:pointer}
+.clip video{width:100%;height:100%;object-fit:cover}
+.clip.v{grid-row:span 2}
+.clip .cap{position:absolute;left:18px;bottom:16px;right:18px;display:flex;justify-content:space-between;align-items:end;gap:10px;pointer-events:none;transition:opacity .4s}
+.clip.playing .cap{opacity:0}
+.clip .cap b{font-size:clamp(16px,1.6vw,20px);font-weight:600}
+.clip .cap small{display:block;color:#d9cfcb;font-size:13px}
+.clip .ico{width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.6);display:grid;place-items:center;flex:none;backdrop-filter:blur(6px)}
+.clip .ico svg{width:16px;fill:#fff;margin-left:3px}
+.clip::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,6,6,.8),transparent 50%);pointer-events:none;transition:opacity .4s;z-index:1}
+.clip .cap{z-index:2}
+.clip.playing::before{opacity:0}
+.live-grid .clip:not(.v){aspect-ratio:16/9}
+@media(max-width:800px){.live-grid{grid-template-columns:1fr}.clip.v{grid-row:auto;aspect-ratio:9/14}}
+
+/* gallery */
+.gal-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.gal-head h2{margin:0}
+.arrows{display:flex;gap:10px}
+.arrows button{all:unset;cursor:pointer;width:52px;height:52px;border:1px solid var(--line);display:grid;place-items:center;transition:background .2s,border-color .2s}
+.arrows button:hover{background:var(--red);border-color:var(--red)}
+.arrows svg{width:18px;stroke:currentColor;fill:none;stroke-width:1.6}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(5vw,18px) 10px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail figure{margin:0;flex:0 0 auto;height:clamp(380px,62vh,640px);scroll-snap-align:start;overflow:hidden;cursor:zoom-in;background:var(--bg2)}
+.rail img{height:100%;width:auto;object-fit:cover;filter:grayscale(.15);transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s}
+.rail figure:hover img{transform:scale(1.04);filter:none}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(7,6,6,.96);display:none;place-items:center;padding:4vh 4vw}
+.lb.on{display:grid}
+.lb img{max-height:92vh;max-width:92vw;object-fit:contain}
+.lb button{all:unset;cursor:pointer;position:absolute;top:18px;right:22px;font-size:15px;padding:10px}
+
+/* booking */
+.book{position:relative;overflow:hidden;background:var(--red);color:#fff;isolation:isolate}
+.book::before{content:"ANWAY";position:absolute;right:-.06em;bottom:-.2em;font:800 clamp(160px,34vw,520px)/1 Archivo;font-stretch:125%;color:rgba(0,0,0,.14);z-index:-1;letter-spacing:-.02em}
+.book .lab{color:rgba(255,255,255,.8)}.book .lab::before{background:#fff}
+.book h2{font-size:clamp(44px,8vw,128px);margin-bottom:.35em}
+.mail{display:inline-block;font-size:clamp(22px,3.6vw,48px);font-weight:500;border-bottom:2px solid #fff;padding-bottom:4px;word-break:break-all;line-height:1.2}
+.mail:hover{border-color:transparent}
+.book p{max-width:52ch;font-size:18px;color:rgba(255,255,255,.88);margin:0 0 34px}
+.socials{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(60px,8vw,110px);border-top:1px solid rgba(255,255,255,.35)}
+.socials a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:24px 18px 24px 0;font-size:clamp(16px,1.5vw,20px);font-weight:500;border-bottom:1px solid transparent;transition:padding .3s}
+.socials a:hover{padding-left:10px}
+.socials small{display:block;font-size:13px;font-weight:400;opacity:.75}
+.socials svg{width:18px;stroke:#fff;fill:none;stroke-width:1.6;flex:none}
+@media(max-width:820px){.socials{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){.socials{grid-template-columns:1fr}}
+.copy{all:unset;cursor:pointer;margin-left:16px;font-size:14px;border:1px solid rgba(255,255,255,.6);padding:8px 14px;vertical-align:middle}
+.copy:hover{background:#fff;color:var(--red)}
+
+footer{padding:34px 0;font-size:13px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#top" class="logo wide">Anway</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#music">Music</a></li>
+    <li><a href="#live">Live</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+  </ul>
+  <a href="#booking" class="btn red">Booking</a>
+</nav>
+
+<header class="hero" id="top">
+  <video src="media/hero.mp4" poster="media/live-dante-1.jpg" autoplay muted loop playsinline preload="auto"></video>
+  <div class="tint"></div>
+  <div class="hero-in">
+    <h1 class="name wide">Anway</h1>
+    <div class="hero-row">
+      <div class="hero-meta"><span class="dot"></span><b>Electronic music artist</b><span>Melodic techno · Afro house · Indie dance</span><span>Ukraine</span></div>
+      <div class="hero-cta">
+      <a class="btn red" href="#music">Listen <svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg></a>
+      <a class="btn" href="#booking">Book ANWAY</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <figure class="cover rv"><img src="img/portrait.jpg" alt="ANWAY portrait" loading="lazy"><figcaption>Tamara — DJ ANWAY</figcaption></figure>
+    <div class="rv">
+      <div class="lab">About</div>
+      <h2 class="quote wide">Music first. <em>Everything else late.</em></h2>
+      <p>ANWAY is the artist name of Tamara, an electronic music DJ from Ukraine. Her sets move between melodic techno, afro house and indie dance — driven by rhythm, emotion and atmosphere.</p>
+      <p>Club culture is her home ground: long nights, red light, a crowd that doesn't stop. She holds residencies at Chernivtsi's leading venues and plays live sessions on air.</p>
+      <div class="facts">
+        <div><b>Dante Nightclub</b><small>Residency</small></div>
+        <div><b>Black Lotus</b><small>Residency</small></div>
+        <div><b>Yoki</b><small>Residency</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band music" id="music">
+  <div class="wrap">
+    <div class="mhead rv">
+      <div><div class="lab">Mixes &amp; sessions</div><h2 class="wide">Music</h2></div>
+      <a class="btn" href="https://www.youtube.com/@anwayofc" target="_blank" rel="noopener">All mixes on YouTube</a>
+    </div>
+    <div class="player rv">
+      <div class="screen" id="screen" role="button" tabindex="0" aria-label="Play mix"></div>
+      <div class="list" id="list"></div>
+    </div>
+    <div class="sc rv">
+      <div><h3>KISS FM Session</h3><p>Live radio set · SoundCloud</p></div>
+      <iframe loading="lazy" title="ANWAY — KISS FM Session" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/tamara-bortnik/anway-kiss-fm-session&color=%23e3061c&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="live">
+  <div class="wrap">
+    <div class="rv"><div class="lab">On the decks</div><h2 class="wide">Live</h2></div>
+    <div class="live-grid rv">
+      <div class="clip" data-src="media/live-dante-1.mp4" data-poster="media/live-dante-1.jpg"><div class="cap"><span><b>Dante Nightclub</b><small>Chernivtsi · Live set</small></span><span class="ico"><svg viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z"/></svg></span></div></div>
+      <div class="clip v" data-src="media/favourite-id.mp4" data-poster="media/favourite-id.jpg"><div class="cap"><span><b>Favourite ID</b><small>From the booth</small></span><span class="ico"><svg viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z"/></svg></span></div></div>
+      <div class="clip" data-src="media/live-dante-2.mp4" data-poster="media/live-dante-2.jpg"><div class="cap"><span><b>Last night at Dante</b><small>Chernivtsi · Moments</small></span><span class="ico"><svg viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z"/></svg></span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="gallery" style="padding-top:0">
+  <div class="wrap gal-head rv">
+    <div><div class="lab">Photo</div><h2 class="wide">Gallery</h2></div>
+    <div class="arrows"><button id="prev" aria-label="Previous photos"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next" aria-label="Next photos"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </div>
+  <div class="rail" id="rail"></div>
+</section>
+
+<section class="band book" id="booking">
+  <div class="wrap">
+    <div class="lab">Booking &amp; collaborations</div>
+    <h2 class="wide">Book ANWAY</h2>
+    <p>Club nights, festivals, private events, radio and brand collaborations. Send the date, city and venue — the team replies personally.</p>
+    <a class="mail" href="mailto:tommkaaa@gmail.com?subject=Booking%20ANWAY">tommkaaa@gmail.com</a><button class="copy" id="copy">Copy</button>
+    <div class="socials">
+      <a href="https://www.instagram.com/anway.ofc/" target="_blank" rel="noopener"><span>Instagram<small>@anway.ofc</small></span><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      <a href="https://www.youtube.com/@anwayofc" target="_blank" rel="noopener"><span>YouTube<small>@anwayofc</small></span><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      <a href="https://soundcloud.com/tamara-bortnik" target="_blank" rel="noopener"><span>SoundCloud<small>ANWAY</small></span><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      <a href="mailto:tommkaaa@gmail.com"><span>Email<small>Booking</small></span><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> ANWAY. All rights reserved.</span><span>Melodic techno · Afro house · Indie dance — Ukraine</span></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-label="Photo"><img alt=""><button aria-label="Close">Close ✕</button></div>
+
+<script>
+{
+const mixes=[
+ ["hXNKPhuipCA","Leave No Trace","Melodic techno"],
+ ["i-otBqMXBYY","Angel Sequence","Melodic techno"],
+ ["zv7I1qqrEao","Melodic Techno & Afro Melodic","Melodic techno"],
+ ["mM5wm5-SFyA","Deep Organic Tribal Vibes","Afro house"],
+ ["0RHNNdsFes4","Desert Dance","Afro house"],
+ ["ScIbu9hmSa4","Indie Gravity","Indie dance"],
+ ["3HGcBf-Mjk8","Symphony of Your Heart","Melodic techno"]
+];
+const photos=["stage-dante","booth-1","lasers","editorial","booth-2","mono","red-room","booth-3","live-red","booth-4","lounge","live-wide","poster"];
+const ticks=["Dante Nightclub","Black Lotus","Yoki","KISS FM Session","Melodic techno","Afro house","Indie dance","Chernivtsi — Ukraine"];
+const play='<svg viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z"/></svg>';
+
+document.getElementById('tick').innerHTML=[...ticks,...ticks].map(t=>`<span>${t}</span>`).join('');
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+const nav=document.getElementById('nav');
+const onScroll=()=>nav.classList.toggle('on',scrollY>40);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const screen=document.getElementById('screen'),list=document.getElementById('list');
+let cur=0;
+const show=(i,auto)=>{
+  cur=i;const [id,t,g]=mixes[i];
+  screen.innerHTML=auto
+   ?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1" title="${t}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+   :`<img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" onerror="this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'" alt=""><div class="play"><i>${play}</i></div><div class="now"><small>${g}</small><div>ANWAY — ${t}</div></div>`;
+  [...list.children].forEach((b,k)=>b.classList.toggle('on',k===i));
+};
+list.innerHTML=mixes.map(([id,t,g],i)=>`<button data-i="${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="t">${t}</span><span class="g">${g}</span></button>`).join('');
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i,true)});
+screen.addEventListener('click',()=>{if(!screen.querySelector('iframe'))show(cur,true)});
+screen.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(cur,true)}});
+show(0,false);
+
+document.querySelectorAll('.clip').forEach(c=>{
+  const v=document.createElement('video');
+  v.src=c.dataset.src;v.poster=c.dataset.poster;v.preload='none';v.playsInline=true;v.loop=true;
+  c.prepend(v);
+  c.addEventListener('click',()=>{
+    document.querySelectorAll('.clip video').forEach(o=>{if(o!==v){o.pause();o.parentElement.classList.remove('playing')}});
+    if(v.paused){v.muted=false;v.play().catch(()=>{});c.classList.add('playing')}else{v.pause();c.classList.remove('playing')}
+  });
+});
+
+const rail=document.getElementById('rail');
+rail.innerHTML=photos.map(p=>`<figure><img src="img/${p}.jpg" alt="ANWAY" loading="lazy"></figure>`).join('');
+const step=d=>rail.scrollBy({left:d*rail.clientWidth*.7,behavior:'smooth'});
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+rail.tabIndex=0;rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+rail.addEventListener('click',e=>{const i=e.target.closest('img');if(i){lbi.src=i.src;lb.classList.add('on')}});
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+
+document.getElementById('copy').addEventListener('click',async e=>{
+  try{await navigator.clipboard.writeText('tommkaaa@gmail.com');e.target.textContent='Copied'}catch{e.target.textContent='Select & copy'}
+  setTimeout(()=>e.target.textContent='Copy',2000);
+});
+
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
